@@ -33,7 +33,7 @@ jobs:
 
       - name: Renderizar trozo ${{ matrix.chunk }}
         run: |
-          TOTAL=28310
+          TOTAL=26198
           SIZE=$(( (TOTAL + CHUNKS - 1) / CHUNKS ))
           START=$(( ${{ matrix.chunk }} * SIZE ))
           END=$(( START + SIZE - 1 ))
