@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { LevelHud } from "./components/LevelHud";
 import { NauticalMap } from "./components/NauticalMap";
 import { PhotoCard } from "./components/PhotoCard";
@@ -9,9 +9,10 @@ import { MysteryManScene } from "./components/MysteryManScene";
 import { ArchivePhotoFrame } from "./components/ArchivePhotoFrame";
 import { StatGauge } from "./components/StatGauge";
 import { UrnSpotlightScene } from "./components/UrnSpotlightScene";
-import { AirGauge } from "./components/AirGauge";
 import { RainOverlay } from "./components/RainOverlay";
 import { TimelineMarker } from "./components/TimelineMarker";
+import { DeckCrewScene } from "./components/DeckCrewScene";
+import { HullAboveWaterScene } from "./components/HullAboveWaterScene";
 
 type Wreck = {
   name: string;
@@ -22,6 +23,8 @@ type Wreck = {
   photoSrc?: string;
   photoCredit?: string;
   year: string;
+  crewCaption?: string;
+  crewNight?: boolean;
 };
 
 type Segment =
@@ -40,7 +43,7 @@ const SEGMENTS: Segment[] = [
     type: "nivel",
     level: 1,
     wrecks: [
-      { name: "RMS Lusitania", ocean: "ATLÁNTICO", place: "Old Head of Kinsale", visual: "photo", hullColor: "#6b7580", year: "1915" },
+      { name: "RMS Lusitania", ocean: "ATLÁNTICO", place: "Old Head of Kinsale", visual: "photo", hullColor: "#6b7580", year: "1915", crewCaption: "Un solo torpedo. 18 minutos.", crewNight: false },
       { name: "HMHS Britannic", ocean: "MAR EGEO", place: "Isla de Kea", visual: "dossier", year: "1916" },
       { name: "SS Thistlegorm", ocean: "MAR ROJO", place: "Ras Mohammed", visual: "photo", hullColor: "#4a5b4a", year: "1941" },
     ],
@@ -63,7 +66,7 @@ const SEGMENTS: Segment[] = [
     level: 3,
     wrecks: [
       { name: "Bretagne", ocean: "MEDITERRÁNEO", place: "Mers-el-Kébir", visual: "photo", hullColor: "#3d4a52", year: "1940" },
-      { name: "USS Utah", ocean: "PACÍFICO", place: "Pearl Harbor", visual: "urn", year: "1941" },
+      { name: "USS Utah", ocean: "PACÍFICO", place: "Pearl Harbor", visual: "urn", year: "1941", crewCaption: "Peter Tomich se quedó abajo asegurando las calderas", crewNight: false },
     ],
   },
   {
@@ -90,7 +93,7 @@ const SEGMENTS: Segment[] = [
     dur: 92.653,
     type: "nivel",
     level: 5,
-    wrecks: [{ name: "RMS Titanic", ocean: "ATLÁNTICO NORTE", place: "3.800 metros", visual: "photo", hullColor: "#30383f", year: "1912" }],
+    wrecks: [{ name: "RMS Titanic", ocean: "ATLÁNTICO NORTE", place: "3.800 metros", visual: "photo", hullColor: "#30383f", year: "1912", crewCaption: "Robert Ballard, el mismo que exploró el Lusitania", crewNight: true }],
   },
   {
     key: "nivel6",
@@ -107,39 +110,68 @@ const SEGMENTS: Segment[] = [
 
 const TOTAL_WRECKS = 13;
 
+const CREW_PALETTES: { coatColor: string; hatColor: string }[] = [
+  { coatColor: "#c0392b", hatColor: "#2a7d7d" },
+  { coatColor: "#34495e", hatColor: "#c0392b" },
+  { coatColor: "#6b4a30", hatColor: "#2c3e50" },
+  { coatColor: "#1a5276", hatColor: "#a1887f" },
+];
+
 const WreckVisual: React.FC<{ wreck: Wreck; durFrames: number; progress: number }> = ({
   wreck,
   durFrames,
   progress,
 }) => {
   const localFrame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const timelineDur = 40;
-  const mapDur = timelineDur + Math.min(60, Math.floor(durFrames * 0.35));
+  const crewDur = wreck.crewCaption ? 90 : 0;
+  const introDur = timelineDur + crewDur;
   if (localFrame < timelineDur) {
     return <TimelineMarker yearLabel={wreck.year} progress={progress} />;
   }
-  if (localFrame < mapDur) {
+  if (wreck.crewCaption && localFrame < introDur) {
+    const crew = Array.from({ length: 4 }).map((_, i) => ({
+      x: 440 + i * 120,
+      coatColor: CREW_PALETTES[i % CREW_PALETTES.length].coatColor,
+      hatColor: CREW_PALETTES[i % CREW_PALETTES.length].hatColor,
+      pointing: i === 2,
+    }));
+    return <DeckCrewScene crew={crew} caption={wreck.crewCaption} night={wreck.crewNight ?? true} />;
+  }
+
+  const mainVisual = () => {
+    if (wreck.visual === "photo") {
+      return <PhotoCard caption={wreck.name.toUpperCase()} hullColor={wreck.hullColor ?? "#8a929c"} />;
+    }
+    if (wreck.visual === "dossier") {
+      return <DossierCard title={wreck.name.toUpperCase()} />;
+    }
+    if (wreck.visual === "urn") {
+      return <UrnSpotlightScene caption="Sigue dentro, con sus compañeros" variant="locker" />;
+    }
+    if (wreck.visual === "archive") {
+      return (
+        <ArchivePhotoFrame
+          src={staticFile(wreck.photoSrc ?? "")}
+          caption={wreck.name.toUpperCase()}
+          credit={wreck.photoCredit ?? ""}
+        />
+      );
+    }
+    return <StatGauge label="RIESGO DE EXPLOSIÓN" value={0.8} danger={0.65} />;
+  };
+
+  // Ninguna pantalla aguanta más de ~6s seguidos: alterna mapa / visual
+  // principal / mapa en bloques cortos durante todo lo que dure el pecio,
+  // en vez de quedarse fija el resto del bloque.
+  const CYCLE = Math.round(6 * fps);
+  const sinceIntro = localFrame - introDur;
+  const cyclePos = ((sinceIntro % (CYCLE * 2)) + CYCLE * 2) % (CYCLE * 2);
+  if (cyclePos < CYCLE) {
     return <NauticalMap oceanLabel={wreck.ocean} placeLabel={wreck.place} />;
   }
-  if (wreck.visual === "photo") {
-    return <PhotoCard caption={wreck.name.toUpperCase()} hullColor={wreck.hullColor ?? "#8a929c"} />;
-  }
-  if (wreck.visual === "dossier") {
-    return <DossierCard title={wreck.name.toUpperCase()} />;
-  }
-  if (wreck.visual === "urn") {
-    return <UrnSpotlightScene caption="Sigue dentro, con sus compañeros" variant="locker" />;
-  }
-  if (wreck.visual === "archive") {
-    return (
-      <ArchivePhotoFrame
-        src={staticFile(wreck.photoSrc ?? "")}
-        caption={wreck.name.toUpperCase()}
-        credit={wreck.photoCredit ?? ""}
-      />
-    );
-  }
-  return <StatGauge label="RIESGO DE EXPLOSIÓN" value={0.8} danger={0.65} />;
+  return mainVisual();
 };
 
 export const FullVideo: React.FC = () => {
@@ -161,11 +193,7 @@ export const FullVideo: React.FC = () => {
     if (seg.type === "teaser") {
       body = (
         <AbsoluteFill style={{ background: "#000" }}>
-          <OffthreadVideo
-            src={staticFile("dive_entry_flow.mp4")}
-            style={{ width: "100%", height: "100%", objectFit: "cover" }}
-          />
-          <AirGauge x={1120} y={140} startFrame={10} durationFrames={Math.max(30, durFrames - 20)} />
+          <HullAboveWaterScene />
         </AbsoluteFill>
       );
     } else if (seg.type === "juego") {
@@ -176,7 +204,7 @@ export const FullVideo: React.FC = () => {
             <LevelOverviewCard />
           </Sequence>
           <Sequence from={split} durationInFrames={durFrames - split}>
-            <MysteryManScene leftIcon="🚢" rightIcon="🛳️" />
+            <MysteryManScene />
           </Sequence>
         </>
       );

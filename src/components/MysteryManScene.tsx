@@ -6,10 +6,18 @@ import { FONT_FAMILY } from "../theme";
 // circulos flotantes a los lados (los dos pecios vigilados que conecta
 // la misma persona), como la escena de la bandera britanica/americana
 // del canal de referencia, pero con nuestros propios iconos.
+const ShipIcon: React.FC<{ color: string }> = ({ color }) => (
+  <svg width="64" height="40" viewBox="0 0 64 40">
+    <path d="M6 24 L58 24 L52 34 L12 34 Z" fill={color} stroke="#0A1018" strokeWidth="2" />
+    <rect x="22" y="10" width="20" height="14" fill="#eef1f4" stroke="#0A1018" strokeWidth="2" />
+    <rect x="28" y="2" width="5" height="10" fill={color} />
+  </svg>
+);
+
 export const MysteryManScene: React.FC<{
-  leftIcon: string;
-  rightIcon: string;
-}> = ({ leftIcon, rightIcon }) => {
+  leftIcon?: string;
+  rightIcon?: string;
+}> = () => {
   const frame = useCurrentFrame();
   const beamOpacity = interpolate(frame, [0, 20], [0, 1], {
     extrapolateLeft: "clamp",
@@ -93,7 +101,7 @@ export const MysteryManScene: React.FC<{
             fontSize: 54,
           }}
         >
-          {leftIcon}
+          <ShipIcon color="#6b7580" />
         </div>
       </div>
 
@@ -123,7 +131,7 @@ export const MysteryManScene: React.FC<{
             fontSize: 54,
           }}
         >
-          {rightIcon}
+          <ShipIcon color="#30383f" />
         </div>
       </div>
 
