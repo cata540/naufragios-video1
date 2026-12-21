@@ -8,78 +8,134 @@ function hashStr(s: string) {
   return h;
 }
 
-// Cada barco saca una silueta distinta (casco, chimeneas, mástiles, ojos de
-// buey) a partir de un hash de su nombre, no el mismo barco repintado.
-const ShipIllustration: React.FC<{ hullColor: string; seed: string }> = ({ hullColor, seed }) => {
+// Cada barco saca una silueta distinta (casco con proa y popa curvas,
+// chimeneas inclinadas, puente, mástiles con vigía, ojos de buey) a partir
+// de un hash de su nombre: un transatlántico de verdad, no bloques.
+const ShipIllustration: React.FC<{ hullColor: string; seed: string; frame?: number }> = ({
+  hullColor,
+  seed,
+  frame = 0,
+}) => {
   const h = hashStr(seed);
+  const gradId = `sky-${h}`;
   const funnels = 1 + (h % 3); // 1-3 chimeneas
-  const masts = 1 + ((h >> 3) % 2); // 1-2 mástiles
-  const portholes = 6 + ((h >> 5) % 6); // 6-11 ojos de buey
-  const hullLen = 280 + ((h >> 8) % 100); // 280-380
-  const hullStart = (420 - hullLen) / 2;
-  const deckW = hullLen * 0.5;
-  const deckStart = (420 - deckW) / 2;
-  const tall = (h >> 11) % 2 === 0;
+  const masts = 1 + ((h >>> 3) % 2); // 1-2 mástiles
+  const portholes = 9 + ((h >>> 5) % 6); // 9-14 ojos de buey
+  const hullLen = 300 + ((h >>> 8) % 90); // 300-390
+  const hullStart = (440 - hullLen) / 2;
+  const hullEnd = hullStart + hullLen;
+  const funnelColor = ["#8a2d2d", "#c9722a", "#2a2a2a", "#8a2d2d"][h % 4];
+  const waterlineY = 178;
+  const deckY = waterlineY - 34;
+  const bridgeW = hullLen * 0.22;
+  const bridgeX = hullStart + hullLen * 0.42;
+
+  const hullPath =
+    `M${hullStart} ${deckY} ` +
+    `C${hullStart - 6} ${deckY + 8} ${hullStart - 14} ${waterlineY - 10} ${hullStart + 6} ${waterlineY} ` +
+    `L${hullEnd - 10} ${waterlineY} ` +
+    `C${hullEnd + 10} ${waterlineY - 6} ${hullEnd + 2} ${deckY + 10} ${hullEnd - 14} ${deckY} Z`;
 
   return (
-    <svg viewBox="0 0 420 220" style={{ width: "100%", display: "block" }}>
-      <rect width="420" height="220" fill="#dfeef4" />
-      <rect y="150" width="420" height="70" fill="#1c6f8c" />
-      <path
-        d={`M${hullStart} 150 L${hullStart + hullLen} 150 L${hullStart + hullLen - 20} 195 L${hullStart + 20} 195 Z`}
-        fill={hullColor}
-        stroke="#20262c"
-        strokeWidth="3"
-      />
+    <svg viewBox="0 0 440 230" style={{ width: "100%", display: "block" }}>
+      <defs>
+        <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#cfe6ef" />
+          <stop offset="100%" stopColor="#eaf4f6" />
+        </linearGradient>
+      </defs>
+      <rect width="440" height="230" fill={`url(#${gradId})`} />
+      <rect y={waterlineY} width="440" height={230 - waterlineY} fill="#1c6f8c" />
+      {Array.from({ length: 7 }).map((_, i) => (
+        <path
+          key={i}
+          d={`M${i * 65 - 10} ${waterlineY + 18 + (i % 2) * 10} q16 8 32 0`}
+          stroke="#5aa0b8"
+          strokeWidth="2"
+          fill="none"
+          opacity={0.6}
+        />
+      ))}
+
+      {/* casco con proa y popa curvas, no un trapecio */}
+      <path d={hullPath} fill={hullColor} stroke="#1c2024" strokeWidth="3.5" />
+      <rect x={hullStart} y={waterlineY - 4} width={hullLen} height="8" fill="#c0392b" opacity={0.85} />
+
+      {/* ojos de buey en fila sobre el casco */}
       {Array.from({ length: portholes }).map((_, i) => (
         <circle
           key={i}
-          cx={hullStart + 25 + i * ((hullLen - 50) / (portholes - 1 || 1))}
-          cy={172}
-          r="7"
+          cx={hullStart + 30 + i * ((hullLen - 60) / (portholes - 1 || 1))}
+          cy={deckY + 14}
+          r="5.5"
           fill="#ffe07a"
-          stroke="#20262c"
-          strokeWidth="2"
+          stroke="#1c2024"
+          strokeWidth="1.5"
         />
       ))}
+
+      {/* cubierta superior, mas corta que el casco */}
       <rect
-        x={deckStart}
-        y={tall ? 95 : 110}
-        width={deckW}
-        height={tall ? 57 : 42}
+        x={hullStart + hullLen * 0.12}
+        y={deckY - 26}
+        width={hullLen * 0.76}
+        height="26"
         fill="#e9e3d2"
-        stroke="#20262c"
+        stroke="#1c2024"
         strokeWidth="3"
       />
-      {Array.from({ length: 6 }).map((_, i) => (
-        <circle key={i} cx={deckStart + 20 + i * (deckW - 40) / 5} cy={tall ? 116 : 131} r="5" fill="#2c3540" />
-      ))}
-      {Array.from({ length: funnels }).map((_, i) => (
-        <rect
-          key={i}
-          x={210 - (funnels - 1) * 22 + i * 44 - 18}
-          y={tall ? 45 : 60}
-          width="36"
-          height={tall ? 67 : 52}
-          fill={hullColor}
-          stroke="#20262c"
-          strokeWidth="3"
-        />
-      ))}
-      {Array.from({ length: masts }).map((_, i) => (
-        <line
-          key={i}
-          x1={300 - i * 160}
-          y1="55"
-          x2={300 - i * 160}
-          y2="150"
-          stroke="#20262c"
-          strokeWidth="3"
-        />
-      ))}
+
+      {/* puente de mando */}
+      <rect x={bridgeX} y={deckY - 52} width={bridgeW} height="30" fill="#d7d0bd" stroke="#1c2024" strokeWidth="3" />
+      <rect x={bridgeX + bridgeW * 0.15} y={deckY - 46} width={bridgeW * 0.2} height="10" fill="#8fc3d6" />
+      <rect x={bridgeX + bridgeW * 0.55} y={deckY - 46} width={bridgeW * 0.2} height="10" fill="#8fc3d6" />
+
+      {/* chimeneas inclinadas con humo */}
+      {Array.from({ length: funnels }).map((_, i) => {
+        const fx = 220 - (funnels - 1) * 26 + i * 52;
+        const fTop = deckY - 95;
+        return (
+          <g key={i}>
+            <path
+              d={`M${fx - 15} ${deckY - 28} L${fx - 11} ${fTop} L${fx + 19} ${fTop} L${fx + 19} ${deckY - 28} Z`}
+              fill={funnelColor}
+              stroke="#1c2024"
+              strokeWidth="3"
+            />
+            <rect x={fx - 15} y={fTop} width="34" height="7" fill="#1c2024" />
+            <path
+              d={`M${fx + 2} ${fTop - 4} q ${8 + Math.sin(frame / 20 + i) * 6} -14 ${2 + Math.sin(frame / 14 + i) * 8} -26`}
+              stroke="rgba(255,255,255,0.5)"
+              strokeWidth="7"
+              fill="none"
+              strokeLinecap="round"
+            />
+          </g>
+        );
+      })}
+
+      {/* mastiles con vigia y banderas */}
+      {Array.from({ length: masts }).map((_, i) => {
+        const mx = hullStart + 36 + i * (hullLen - 72);
+        return (
+          <g key={i}>
+            <line x1={mx} y1={deckY - 70} x2={mx} y2={deckY - 20} stroke="#1c2024" strokeWidth="3" />
+            <line x1={mx - 16} y1={deckY - 55} x2={mx + 16} y2={deckY - 55} stroke="#1c2024" strokeWidth="2.5" />
+            <path d={`M${mx} ${deckY - 70} l14 5 l-14 5 Z`} fill="#c0392b" />
+          </g>
+        );
+      })}
     </svg>
   );
 };
+
+const BG_VARIANTS = ["#0e1a2b", "#1a1410", "#10151c", "#1b1012"];
+const BADGES = [
+  "PECIO REAL, DOCUMENTADO",
+  "CONFIRMADO POR BUCEADORES",
+  "LOCALIZACIÓN EXACTA CONOCIDA",
+  "VISITADO POR EXPEDICIONES",
+];
 
 export const PhotoCard: React.FC<{
   caption: string;
@@ -87,9 +143,14 @@ export const PhotoCard: React.FC<{
   hullColor?: string;
   bg?: string;
   tiltSign?: 1 | -1;
-}> = ({ caption, credit, hullColor = "#8a929c", bg = "#0e1a2b", tiltSign = -1 }) => {
+}> = ({ caption, credit, hullColor = "#8a929c", tiltSign = -1 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const h = hashStr(caption);
+  const frameStyle = h % 3; // 0 polaroid, 1 archivo sellado, 2 recorte sin cinta
+  const bg = BG_VARIANTS[h % BG_VARIANTS.length];
+  const badge = BADGES[(h >>> 4) % BADGES.length];
+  const badgeLeft = (h >>> 6) % 2 === 0;
 
   const enter = spring({ frame, fps, config: { damping: 15, mass: 0.7 } });
   const scale = interpolate(enter, [0, 1], [0.92, 1]);
@@ -192,9 +253,48 @@ export const PhotoCard: React.FC<{
             padding: 18,
           }}
         >
-          {tape({ left: -14, top: -10, transform: "rotate(-18deg)" })}
-          {tape({ right: -14, top: -10, transform: "rotate(18deg)" })}
-          <ShipIllustration hullColor={hullColor} seed={caption} />
+          {frameStyle === 0 && (
+            <>
+              {tape({ left: -14, top: -10, transform: "rotate(-18deg)" })}
+              {tape({ right: -14, top: -10, transform: "rotate(18deg)" })}
+            </>
+          )}
+          {frameStyle === 1 && (
+            <div
+              style={{
+                position: "absolute",
+                right: -10,
+                top: -10,
+                background: "#8a2d2d",
+                color: "#f4efe4",
+                fontFamily: FONT_FAMILY,
+                fontWeight: 800,
+                fontSize: 13,
+                padding: "6px 12px",
+                transform: "rotate(10deg)",
+                border: "2px solid #f4efe4",
+                letterSpacing: 1,
+              }}
+            >
+              ARCHIVO
+            </div>
+          )}
+          {frameStyle === 2 && (
+            <div
+              style={{
+                position: "absolute",
+                left: "50%",
+                top: -16,
+                transform: "translateX(-50%)",
+                width: 18,
+                height: 18,
+                borderRadius: "50%",
+                background: "#c0392b",
+                boxShadow: "0 3px 5px rgba(0,0,0,0.4)",
+              }}
+            />
+          )}
+          <ShipIllustration hullColor={hullColor} seed={caption} frame={frame} />
           <div
             style={{
               fontFamily: FONT_FAMILY,
@@ -228,7 +328,8 @@ export const PhotoCard: React.FC<{
         <div
           style={{
             position: "absolute",
-            right: 60,
+            right: badgeLeft ? "auto" : 60,
+            left: badgeLeft ? 60 : "auto",
             bottom: 70,
             opacity: labelOpacity,
             transform: `translateX(${labelX}px)`,
@@ -240,7 +341,7 @@ export const PhotoCard: React.FC<{
           }}
         >
           <div style={{ fontFamily: FONT_FAMILY, fontWeight: 700, fontSize: 15, color: "#ffe07a" }}>
-            PECIO REAL, DOCUMENTADO
+            {badge}
           </div>
         </div>
       )}

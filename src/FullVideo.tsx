@@ -18,7 +18,7 @@ type Wreck = {
   name: string;
   ocean: string;
   place: string;
-  visual: "photo" | "dossier" | "urn" | "archive" | "gauge";
+  visual: "photo" | "dossier" | "urn" | "archive" | "gauge" | "hull";
   hullColor?: string;
   photoSrc?: string;
   photoCredit?: string;
@@ -66,7 +66,7 @@ const SEGMENTS: Segment[] = [
     level: 3,
     wrecks: [
       { name: "Bretagne", ocean: "MEDITERRÁNEO", place: "Mers-el-Kébir", visual: "photo", hullColor: "#3d4a52", year: "1940" },
-      { name: "USS Utah", ocean: "PACÍFICO", place: "Pearl Harbor", visual: "urn", year: "1941", crewCaption: "Peter Tomich se quedó abajo asegurando las calderas", crewNight: false },
+      { name: "USS Utah", ocean: "PACÍFICO", place: "Pearl Harbor", visual: "hull", year: "1941", crewCaption: "Peter Tomich se quedó abajo asegurando las calderas", crewNight: false },
     ],
   },
   {
@@ -149,6 +149,29 @@ const WreckVisual: React.FC<{ wreck: Wreck; durFrames: number; progress: number 
     }
     if (wreck.visual === "urn") {
       return <UrnSpotlightScene caption="Sigue dentro, con sus compañeros" variant="locker" />;
+    }
+    if (wreck.visual === "hull") {
+      return (
+        <AbsoluteFill style={{ background: "#000" }}>
+          <HullAboveWaterScene />
+          <div
+            style={{
+              position: "absolute",
+              left: 60,
+              bottom: 70,
+              background: "#1A1E23",
+              color: "#fff",
+              fontFamily: "inherit",
+              fontWeight: 800,
+              fontSize: 22,
+              padding: "10px 20px",
+              borderRadius: 10,
+            }}
+          >
+            No es un efecto: el casco real, todavía ahí
+          </div>
+        </AbsoluteFill>
+      );
     }
     if (wreck.visual === "archive") {
       return (
