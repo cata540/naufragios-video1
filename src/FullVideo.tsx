@@ -148,9 +148,10 @@ export const FullVideo: React.FC = () => {
   let wreckCounter = 0;
 
   const rendered = SEGMENTS.map((seg) => {
+    const OVERLAP = 12;
     const durFrames = Math.round(seg.dur * fps);
     const from = cursorFrames;
-    cursorFrames += durFrames;
+    cursorFrames += durFrames - OVERLAP;
 
     const segIndex = SEGMENTS.indexOf(seg);
     const audioSrc = staticFile(`voice/l_${String(segIndex).padStart(2, "0")}.mp3`);
