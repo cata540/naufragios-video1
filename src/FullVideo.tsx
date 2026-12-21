@@ -1,0 +1,240 @@
+import React from "react";
+import { AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { LevelHud } from "./components/LevelHud";
+import { NauticalMap } from "./components/NauticalMap";
+import { PhotoCard } from "./components/PhotoCard";
+import { DossierCard } from "./components/DossierCard";
+import { LevelOverviewCard } from "./components/LevelOverviewCard";
+import { MysteryManScene } from "./components/MysteryManScene";
+import { ArchivePhotoFrame } from "./components/ArchivePhotoFrame";
+import { StatGauge } from "./components/StatGauge";
+import { UrnSpotlightScene } from "./components/UrnSpotlightScene";
+import { AirGauge } from "./components/AirGauge";
+import { RainOverlay } from "./components/RainOverlay";
+import { TimelineMarker } from "./components/TimelineMarker";
+
+type Wreck = {
+  name: string;
+  ocean: string;
+  place: string;
+  visual: "photo" | "dossier" | "urn" | "archive" | "gauge";
+  hullColor?: string;
+  photoSrc?: string;
+  photoCredit?: string;
+  year: string;
+};
+
+type Segment =
+  | { key: string; dur: number; type: "teaser" }
+  | { key: string; dur: number; type: "juego" }
+  | { key: string; dur: number; type: "nivel"; level: number; wrecks: Wreck[] }
+  | { key: string; dur: number; type: "advertencia" }
+  | { key: string; dur: number; type: "cierre" };
+
+const SEGMENTS: Segment[] = [
+  { key: "gancho", dur: 19.313, type: "teaser" },
+  { key: "juego", dur: 69.657, type: "juego" },
+  {
+    key: "nivel1",
+    dur: 187.37,
+    type: "nivel",
+    level: 1,
+    wrecks: [
+      { name: "RMS Lusitania", ocean: "ATLÁNTICO", place: "Old Head of Kinsale", visual: "photo", hullColor: "#6b7580", year: "1915" },
+      { name: "HMHS Britannic", ocean: "MAR EGEO", place: "Isla de Kea", visual: "dossier", year: "1916" },
+      { name: "SS Thistlegorm", ocean: "MAR ROJO", place: "Ras Mohammed", visual: "photo", hullColor: "#4a5b4a", year: "1941" },
+    ],
+  },
+  {
+    key: "nivel2",
+    dur: 128.073,
+    type: "nivel",
+    level: 2,
+    wrecks: [
+      { name: "MV Le Joola", ocean: "ATLÁNTICO", place: "Costa de Gambia", visual: "dossier", year: "2002" },
+      { name: "MV Goya", ocean: "MAR BÁLTICO", place: "Costa polaca", visual: "photo", hullColor: "#5a6b78", year: "1945" },
+      { name: "MV Doña Paz", ocean: "MAR DE SIBUYAN", place: "Filipinas", visual: "dossier", year: "1987" },
+    ],
+  },
+  {
+    key: "nivel3",
+    dur: 111.993,
+    type: "nivel",
+    level: 3,
+    wrecks: [
+      { name: "Bretagne", ocean: "MEDITERRÁNEO", place: "Mers-el-Kébir", visual: "photo", hullColor: "#3d4a52", year: "1940" },
+      { name: "USS Utah", ocean: "PACÍFICO", place: "Pearl Harbor", visual: "urn", year: "1941" },
+    ],
+  },
+  {
+    key: "nivel4",
+    dur: 119.714,
+    type: "nivel",
+    level: 4,
+    wrecks: [
+      { name: "U-166", ocean: "GOLFO DE MÉXICO", place: "Delta del Misisipi", visual: "dossier", year: "1942" },
+      {
+        name: "K-129",
+        ocean: "OCÉANO PACÍFICO",
+        place: "Clasificado",
+        visual: "archive",
+        photoSrc: "photos/k129.jpg",
+        photoCredit: "Foto: CIA (dominio público, circa 1968)",
+        year: "1968",
+      },
+    ],
+  },
+  { key: "advertencia", dur: 63.067, type: "advertencia" },
+  {
+    key: "nivel5",
+    dur: 99.569,
+    type: "nivel",
+    level: 5,
+    wrecks: [{ name: "RMS Titanic", ocean: "ATLÁNTICO NORTE", place: "3.800 metros", visual: "photo", hullColor: "#30383f", year: "1912" }],
+  },
+  {
+    key: "nivel6",
+    dur: 117.617,
+    type: "nivel",
+    level: 6,
+    wrecks: [
+      { name: "SS Andrea Doria", ocean: "ATLÁNTICO", place: "Frente a Nantucket", visual: "dossier", year: "1956" },
+      { name: "SS Kielce", ocean: "CANAL DE LA MANCHA", place: "Folkestone", visual: "gauge", year: "1967" },
+    ],
+  },
+  { key: "cierre", dur: 27.277, type: "cierre" },
+];
+
+const TOTAL_WRECKS = 13;
+
+const WreckVisual: React.FC<{ wreck: Wreck; durFrames: number; progress: number }> = ({
+  wreck,
+  durFrames,
+  progress,
+}) => {
+  const localFrame = useCurrentFrame();
+  const timelineDur = 40;
+  const mapDur = timelineDur + Math.min(60, Math.floor(durFrames * 0.35));
+  if (localFrame < timelineDur) {
+    return <TimelineMarker yearLabel={wreck.year} progress={progress} />;
+  }
+  if (localFrame < mapDur) {
+    return <NauticalMap oceanLabel={wreck.ocean} placeLabel={wreck.place} />;
+  }
+  if (wreck.visual === "photo") {
+    return <PhotoCard caption={wreck.name.toUpperCase()} hullColor={wreck.hullColor ?? "#8a929c"} />;
+  }
+  if (wreck.visual === "dossier") {
+    return <DossierCard title={wreck.name.toUpperCase()} />;
+  }
+  if (wreck.visual === "urn") {
+    return <UrnSpotlightScene caption="Sigue dentro, con sus compañeros" variant="locker" />;
+  }
+  if (wreck.visual === "archive") {
+    return (
+      <ArchivePhotoFrame
+        src={staticFile(wreck.photoSrc ?? "")}
+        caption={wreck.name.toUpperCase()}
+        credit={wreck.photoCredit ?? ""}
+      />
+    );
+  }
+  return <StatGauge label="RIESGO DE EXPLOSIÓN" value={0.8} danger={0.65} />;
+};
+
+export const FullVideo: React.FC = () => {
+  const { fps } = useVideoConfig();
+  let cursorFrames = 0;
+  let wreckCounter = 0;
+
+  const rendered = SEGMENTS.map((seg) => {
+    const durFrames = Math.round(seg.dur * fps);
+    const from = cursorFrames;
+    cursorFrames += durFrames;
+
+    const segIndex = SEGMENTS.indexOf(seg);
+    const audioSrc = staticFile(`voice/l_${String(segIndex).padStart(2, "0")}.mp3`);
+
+    let body: React.ReactNode = null;
+
+    if (seg.type === "teaser") {
+      body = (
+        <AbsoluteFill style={{ background: "#000" }}>
+          <OffthreadVideo
+            src={staticFile("dive_entry_flow.mp4")}
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          />
+          <AirGauge x={1120} y={140} startFrame={10} durationFrames={Math.max(30, durFrames - 20)} />
+        </AbsoluteFill>
+      );
+    } else if (seg.type === "juego") {
+      const split = Math.floor(durFrames * 0.55);
+      body = (
+        <>
+          <Sequence from={0} durationInFrames={split}>
+            <LevelOverviewCard />
+          </Sequence>
+          <Sequence from={split} durationInFrames={durFrames - split}>
+            <MysteryManScene leftIcon="🚢" rightIcon="🛳️" />
+          </Sequence>
+        </>
+      );
+    } else if (seg.type === "advertencia") {
+      const half = Math.floor(durFrames / 2);
+      body = (
+        <>
+          <Sequence from={0} durationInFrames={half}>
+            <ArchivePhotoFrame
+              src={staticFile("photos/prince_of_wales.jpg")}
+              caption="HMS PRINCE OF WALES"
+              credit="Foto: Royal Navy, dic. 1941 (dominio público, IWM A 6786)"
+            />
+            <RainOverlay opacity={0.35} />
+          </Sequence>
+          <Sequence from={half} durationInFrames={durFrames - half}>
+            <ArchivePhotoFrame
+              src={staticFile("photos/repulse.jpg")}
+              caption="HMS REPULSE"
+              credit="Foto: US Navy (dominio público)"
+            />
+            <RainOverlay opacity={0.35} />
+          </Sequence>
+        </>
+      );
+    } else if (seg.type === "cierre") {
+      body = <LevelOverviewCard allComplete />;
+    } else if (seg.type === "nivel") {
+      const perWreck = Math.floor(durFrames / seg.wrecks.length);
+      body = (
+        <>
+          {seg.wrecks.map((w, i) => {
+            wreckCounter += 1;
+            const wStart = i * perWreck;
+            const wDur = i === seg.wrecks.length - 1 ? durFrames - wStart : perWreck;
+            const idx = wreckCounter;
+            return (
+              <Sequence key={w.name} from={wStart} durationInFrames={wDur}>
+                <WreckVisual wreck={w} durFrames={wDur} progress={(idx - 1) / (TOTAL_WRECKS - 1)} />
+                <LevelHud index={idx} total={TOTAL_WRECKS} name={w.name} currentLevel={seg.level} year={w.year} />
+              </Sequence>
+            );
+          })}
+        </>
+      );
+    }
+
+    return (
+      <Sequence key={seg.key} from={from} durationInFrames={durFrames}>
+        {seg.type !== "teaser" && <AbsoluteFill style={{ background: "#0B1420" }} />}
+        {body}
+        <Audio src={audioSrc} />
+      </Sequence>
+    );
+  });
+
+  return <AbsoluteFill style={{ background: "#000" }}>{rendered}</AbsoluteFill>;
+};
+
+export const FULL_VIDEO_DURATION_FRAMES = Math.round(
+  SEGMENTS.reduce((acc, s) => acc + s.dur, 0) * 30
+);
