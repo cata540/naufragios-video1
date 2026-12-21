@@ -32,11 +32,11 @@ type Segment =
   | { key: string; dur: number; type: "cierre" };
 
 const SEGMENTS: Segment[] = [
-  { key: "gancho", dur: 19.313, type: "teaser" },
-  { key: "juego", dur: 69.657, type: "juego" },
+  { key: "gancho", dur: 16.812, type: "teaser" },
+  { key: "juego", dur: 62.053, type: "juego" },
   {
     key: "nivel1",
-    dur: 187.37,
+    dur: 175.26,
     type: "nivel",
     level: 1,
     wrecks: [
@@ -47,7 +47,7 @@ const SEGMENTS: Segment[] = [
   },
   {
     key: "nivel2",
-    dur: 128.073,
+    dur: 119.199,
     type: "nivel",
     level: 2,
     wrecks: [
@@ -58,7 +58,7 @@ const SEGMENTS: Segment[] = [
   },
   {
     key: "nivel3",
-    dur: 111.993,
+    dur: 102.955,
     type: "nivel",
     level: 3,
     wrecks: [
@@ -68,7 +68,7 @@ const SEGMENTS: Segment[] = [
   },
   {
     key: "nivel4",
-    dur: 119.714,
+    dur: 112.09,
     type: "nivel",
     level: 4,
     wrecks: [
@@ -84,17 +84,17 @@ const SEGMENTS: Segment[] = [
       },
     ],
   },
-  { key: "advertencia", dur: 63.067, type: "advertencia" },
+  { key: "advertencia", dur: 56.96, type: "advertencia" },
   {
     key: "nivel5",
-    dur: 99.569,
+    dur: 92.653,
     type: "nivel",
     level: 5,
     wrecks: [{ name: "RMS Titanic", ocean: "ATLÁNTICO NORTE", place: "3.800 metros", visual: "photo", hullColor: "#30383f", year: "1912" }],
   },
   {
     key: "nivel6",
-    dur: 117.617,
+    dur: 110.508,
     type: "nivel",
     level: 6,
     wrecks: [
@@ -102,7 +102,7 @@ const SEGMENTS: Segment[] = [
       { name: "SS Kielce", ocean: "CANAL DE LA MANCHA", place: "Folkestone", visual: "gauge", year: "1967" },
     ],
   },
-  { key: "cierre", dur: 27.277, type: "cierre" },
+  { key: "cierre", dur: 24.77, type: "cierre" },
 ];
 
 const TOTAL_WRECKS = 13;

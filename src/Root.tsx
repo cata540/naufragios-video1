@@ -54,7 +54,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="FullVideo"
         component={FullVideo}
-        durationInFrames={28310}
+        durationInFrames={26198}
         fps={30}
         width={1280}
         height={720}
