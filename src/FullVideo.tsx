@@ -5,6 +5,7 @@ import { NauticalMap } from "./components/NauticalMap";
 import { PhotoCard } from "./components/PhotoCard";
 import { DossierCard } from "./components/DossierCard";
 import { LevelOverviewCard } from "./components/LevelOverviewCard";
+import { ClosingCommentsScene } from "./components/ClosingCommentsScene";
 import { MysteryManScene } from "./components/MysteryManScene";
 import { ArchivePhotoFrame } from "./components/ArchivePhotoFrame";
 import { StatGauge } from "./components/StatGauge";
@@ -254,7 +255,17 @@ export const FullVideo: React.FC = () => {
         </>
       );
     } else if (seg.type === "cierre") {
-      body = <LevelOverviewCard allComplete />;
+      const overviewDur = Math.floor(durFrames * 0.6);
+      body = (
+        <>
+          <Sequence from={0} durationInFrames={overviewDur}>
+            <LevelOverviewCard allComplete />
+          </Sequence>
+          <Sequence from={overviewDur} durationInFrames={durFrames - overviewDur}>
+            <ClosingCommentsScene />
+          </Sequence>
+        </>
+      );
     } else if (seg.type === "nivel") {
       const perWreck = Math.floor(durFrames / seg.wrecks.length);
       body = (
