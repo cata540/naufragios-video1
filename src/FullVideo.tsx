@@ -14,6 +14,16 @@ import { RainOverlay } from "./components/RainOverlay";
 import { TimelineMarker } from "./components/TimelineMarker";
 import { DeckCrewScene } from "./components/DeckCrewScene";
 import { HullAboveWaterScene } from "./components/HullAboveWaterScene";
+import { SecretVault } from "./components/SecretVault";
+import { RestrictedZoneCard } from "./components/RestrictedZoneCard";
+import { FactCallout } from "./components/FactCallout";
+import { LevelVaultTransition } from "./components/LevelVaultTransition";
+import { IncidentScene } from "./components/IncidentScene";
+import { FlowDiveClip, DIVE_CLIPS } from "./components/FlowDiveClip";
+import { AirGauge } from "./components/AirGauge";
+import { DepthRuler } from "./components/DepthRuler";
+import { PermitStampCard } from "./components/PermitStampCard";
+import { CoordinateLockCard } from "./components/CoordinateLockCard";
 
 type Wreck = {
   name: string;
@@ -26,6 +36,8 @@ type Wreck = {
   year: string;
   crewCaption?: string;
   crewNight?: boolean;
+  facts?: { value: string; label: string }[]; // cifras reales del guion (data/lines.json): víctimas, profundidad, fechas clave
+  incident?: { kind: "torpedo" | "mine" | "bomb" | "collision" | "iceberg" | "storm" | "explosion"; label: string };
 };
 
 type Segment =
@@ -44,9 +56,9 @@ const SEGMENTS: Segment[] = [
     type: "nivel",
     level: 1,
     wrecks: [
-      { name: "RMS Lusitania", ocean: "ATLÁNTICO", place: "Old Head of Kinsale", visual: "photo", hullColor: "#6b7580", year: "1915", crewCaption: "Un solo torpedo. 18 minutos.", crewNight: false },
-      { name: "HMHS Britannic", ocean: "MAR EGEO", place: "Isla de Kea", visual: "dossier", year: "1916" },
-      { name: "SS Thistlegorm", ocean: "MAR ROJO", place: "Ras Mohammed", visual: "photo", hullColor: "#4a5b4a", year: "1941" },
+      { name: "RMS Lusitania", ocean: "ATLÁNTICO", place: "Old Head of Kinsale", visual: "photo", photoSrc: "photos/rms_lusitania.jpg", hullColor: "#6b7580", year: "1915", crewCaption: "Un solo torpedo. 18 minutos.", crewNight: false, facts: [{ value: "~1.200", label: "MUERTOS" }, { value: "90 M", label: "DE PROFUNDIDAD" }], incident: { kind: "torpedo", label: "Un solo torpedo del U-20. Hundido en 18 minutos." } },
+      { name: "HMHS Britannic", ocean: "MAR EGEO", place: "Isla de Kea", visual: "dossier", year: "1916", crewCaption: "Jacques Cousteau lo encontró en 1975, tumbado de lado", crewNight: false, facts: [{ value: "120 M", label: "DE PROFUNDIDAD" }, { value: "<55 MIN", label: "EN HUNDIRSE" }], incident: { kind: "mine", label: "Chocó con una mina submarina alemana." } },
+      { name: "SS Thistlegorm", ocean: "MAR ROJO", place: "Ras Mohammed", visual: "photo", photoSrc: "photos/ss_thistlegorm.jpg", hullColor: "#4a5b4a", year: "1941", facts: [{ value: "1941", label: "HUNDIDO POR BOMBARDEROS" }], incident: { kind: "bomb", label: "Hundido por bombarderos alemanes." } },
     ],
   },
   {
@@ -55,9 +67,9 @@ const SEGMENTS: Segment[] = [
     type: "nivel",
     level: 2,
     wrecks: [
-      { name: "MV Le Joola", ocean: "ATLÁNTICO", place: "Costa de Gambia", visual: "dossier", year: "2002" },
-      { name: "MV Goya", ocean: "MAR BÁLTICO", place: "Costa polaca", visual: "photo", hullColor: "#5a6b78", year: "1945" },
-      { name: "MV Doña Paz", ocean: "MAR DE SIBUYAN", place: "Filipinas", visual: "dossier", year: "1987" },
+      { name: "MV Le Joola", ocean: "ATLÁNTICO", place: "Costa de Gambia", visual: "dossier", year: "2002", facts: [{ value: "~1.863", label: "MUERTOS" }], incident: { kind: "storm", label: "Sobrecargado, volcó en minutos en plena tormenta." } },
+      { name: "MV Goya", ocean: "MAR BÁLTICO", place: "Costa polaca", visual: "photo", photoSrc: "photos/mv_goya.jpg", hullColor: "#5a6b78", year: "1945", facts: [{ value: "6-7 MIL", label: "MUERTOS" }, { value: "75 M", label: "DE PROFUNDIDAD" }], incident: { kind: "torpedo", label: "Dos torpedos del submarino soviético L-3. Partido en dos." } },
+      { name: "MV Doña Paz", ocean: "MAR DE SIBUYAN", place: "Filipinas", visual: "dossier", year: "1987", crewCaption: "Sobrecargado muy por encima de su límite", crewNight: true, facts: [{ value: "+4.000", label: "MUERTOS" }], incident: { kind: "collision", label: "Chocó con el petrolero MT Vector. Fuego y pánico." } },
     ],
   },
   {
@@ -66,8 +78,8 @@ const SEGMENTS: Segment[] = [
     type: "nivel",
     level: 3,
     wrecks: [
-      { name: "Bretagne", ocean: "MEDITERRÁNEO", place: "Mers-el-Kébir", visual: "photo", hullColor: "#3d4a52", year: "1940" },
-      { name: "USS Utah", ocean: "PACÍFICO", place: "Pearl Harbor", visual: "hull", year: "1941", crewCaption: "Peter Tomich se quedó abajo asegurando las calderas", crewNight: false },
+      { name: "Bretagne", ocean: "MEDITERRÁNEO", place: "Mers-el-Kébir", visual: "photo", photoSrc: "photos/bretagne.jpg", hullColor: "#3d4a52", year: "1940", crewCaption: "Operación Catapult, por orden directa de Churchill", crewNight: false, facts: [{ value: "~977", label: "MUERTOS A BORDO" }], incident: { kind: "explosion", label: "Una explosión en su santabárbara, atacado por la Royal Navy." } },
+      { name: "USS Utah", ocean: "PACÍFICO", place: "Pearl Harbor", visual: "hull", year: "1941", crewCaption: "Peter Tomich se quedó abajo asegurando las calderas", crewNight: false, facts: [{ value: "58", label: "MUERTOS" }], incident: { kind: "torpedo", label: "Dos torpedos japoneses lo hicieron volcar en minutos." } },
     ],
   },
   {
@@ -76,7 +88,7 @@ const SEGMENTS: Segment[] = [
     type: "nivel",
     level: 4,
     wrecks: [
-      { name: "U-166", ocean: "GOLFO DE MÉXICO", place: "Delta del Misisipi", visual: "dossier", year: "1942" },
+      { name: "U-166", ocean: "GOLFO DE MÉXICO", place: "Delta del Misisipi", visual: "dossier", year: "1942", facts: [{ value: "1.500 M", label: "DE PROFUNDIDAD" }], incident: { kind: "explosion", label: "Hundido por un guardacostas estadounidense tras atacar al Robert E. Lee." } },
       {
         name: "K-129",
         ocean: "OCÉANO PACÍFICO",
@@ -85,6 +97,8 @@ const SEGMENTS: Segment[] = [
         photoSrc: "photos/k129.jpg",
         photoCredit: "Foto: CIA (dominio público, circa 1968)",
         year: "1968",
+        facts: [{ value: "98", label: "TRIPULANTES" }],
+        incident: { kind: "explosion", label: "Se hundió por una causa que la URSS nunca aclaró del todo." },
       },
     ],
   },
@@ -94,7 +108,7 @@ const SEGMENTS: Segment[] = [
     dur: 92.653,
     type: "nivel",
     level: 5,
-    wrecks: [{ name: "RMS Titanic", ocean: "ATLÁNTICO NORTE", place: "3.800 metros", visual: "photo", hullColor: "#30383f", year: "1912", crewCaption: "Robert Ballard, el mismo que exploró el Lusitania", crewNight: true }],
+    wrecks: [{ name: "RMS Titanic", ocean: "ATLÁNTICO NORTE", place: "3.800 metros", visual: "photo", photoSrc: "photos/rms_titanic.jpg", hullColor: "#30383f", year: "1912", crewCaption: "Robert Ballard, el mismo que exploró el Lusitania", crewNight: true, facts: [{ value: "+1.500", label: "MUERTOS" }, { value: "3.800 M", label: "DE PROFUNDIDAD" }, { value: "1985", label: "BALLARD LO ENCUENTRA" }, { value: "600 M", label: "ENTRE LAS DOS SECCIONES" }, { value: "2001/2012", label: "CONVENIO UNESCO" }], incident: { kind: "iceberg", label: "Chocó con un iceberg en su viaje inaugural." } }],
   },
   {
     key: "nivel6",
@@ -102,8 +116,8 @@ const SEGMENTS: Segment[] = [
     type: "nivel",
     level: 6,
     wrecks: [
-      { name: "SS Andrea Doria", ocean: "ATLÁNTICO", place: "Frente a Nantucket", visual: "dossier", year: "1956" },
-      { name: "SS Kielce", ocean: "CANAL DE LA MANCHA", place: "Folkestone", visual: "gauge", year: "1967" },
+      { name: "SS Andrea Doria", ocean: "ATLÁNTICO", place: "Frente a Nantucket", visual: "dossier", year: "1956", crewCaption: "El Everest del buceo", crewNight: true, facts: [{ value: "46", label: "MUERTOS" }, { value: "70 M", label: "DE PROFUNDIDAD" }], incident: { kind: "collision", label: "Colisionó de noche con el MS Stockholm." } },
+      { name: "SS Kielce", ocean: "CANAL DE LA MANCHA", place: "Folkestone", visual: "gauge", year: "1967", facts: [{ value: "1967", label: "EXPLOSIÓN ACCIDENTAL" }], incident: { kind: "explosion", label: "Parte de su munición de guerra explotó de forma accidental." } },
     ],
   },
   { key: "cierre", dur: 24.77, type: "cierre" },
@@ -118,10 +132,17 @@ const CREW_PALETTES: { coatColor: string; hatColor: string }[] = [
   { coatColor: "#1a5276", hatColor: "#a1887f" },
 ];
 
-const WreckVisual: React.FC<{ wreck: Wreck; durFrames: number; progress: number }> = ({
+function hashStr(s: string) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return h;
+}
+
+const WreckVisual: React.FC<{ wreck: Wreck; durFrames: number; progress: number; level: number }> = ({
   wreck,
   durFrames,
   progress,
+  level,
 }) => {
   const localFrame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -143,7 +164,13 @@ const WreckVisual: React.FC<{ wreck: Wreck; durFrames: number; progress: number 
 
   const mainVisual = () => {
     if (wreck.visual === "photo") {
-      return <PhotoCard caption={wreck.name.toUpperCase()} hullColor={wreck.hullColor ?? "#8a929c"} />;
+      return (
+        <PhotoCard
+          caption={wreck.name.toUpperCase()}
+          hullColor={wreck.hullColor ?? "#8a929c"}
+          photoSrc={wreck.photoSrc}
+        />
+      );
     }
     if (wreck.visual === "dossier") {
       return <DossierCard title={wreck.name.toUpperCase()} />;
@@ -186,16 +213,91 @@ const WreckVisual: React.FC<{ wreck: Wreck; durFrames: number; progress: number 
     return <StatGauge label="RIESGO DE EXPLOSIÓN" value={0.8} danger={0.65} />;
   };
 
-  // Ninguna pantalla aguanta más de ~6s seguidos: alterna mapa / visual
-  // principal / mapa en bloques cortos durante todo lo que dure el pecio,
-  // en vez de quedarse fija el resto del bloque.
-  const CYCLE = Math.round(6 * fps);
-  const sinceIntro = localFrame - introDur;
-  const cyclePos = ((sinceIntro % (CYCLE * 2)) + CYCLE * 2) % (CYCLE * 2);
-  if (cyclePos < CYCLE) {
-    return <NauticalMap oceanLabel={wreck.ocean} placeLabel={wreck.place} />;
+  // Ninguna pantalla aguanta más de unos segundos seguidos. En vez de
+  // alternar siempre las mismas 2 vistas (mapa / visual principal) para
+  // TODO el pecio -aunque dure 60-90s-, rotamos entre 3 bloques distintos:
+  // mapa, visual principal, y un tercer "beat" que depende del nivel
+  // (zona restringida en nivel VIGILADO, bóveda secreta en nivel SECRETO,
+  // o un primer plano humano/solemne en el resto). El orden de arranque y
+  // la duración de cada bloque varían por pecio (seed = nombre), para que
+  // no se sienta metronómico ni se repita el mismo patrón en cada nivel.
+  // 22-dic: para nivel 1-2 siempre caía en el mismo UrnSpotlightScene
+  // (Katy: "repetido mil veces"). Ahora rota entre 3 pantallas distintas
+  // según el pecio, igual que hace la competencia con documento/
+  // coordenadas/urna, no la misma composición para todos.
+  const extraBeats: (() => React.ReactNode)[] = [];
+  if (level === 4) {
+    extraBeats.push(() => <SecretVault />);
+  } else if (level === 3) {
+    extraBeats.push(() => <RestrictedZoneCard title={wreck.place.toUpperCase()} />);
+  } else {
+    extraBeats.push(() => (
+      <UrnSpotlightScene
+        caption="Lo que queda, todavía ahí abajo"
+        variant={wreck.visual === "hull" ? "ring" : "locker"}
+        tag={wreck.place.toUpperCase()}
+      />
+    ));
+    extraBeats.push(() => <PermitStampCard place={wreck.place} year={wreck.year} />);
+    extraBeats.push(() => <CoordinateLockCard seedKey={wreck.name} />);
   }
-  return mainVisual();
+
+  const riskBeat = () => (
+    <StatGauge
+      label={wreck.incident ? wreck.incident.label.slice(0, 26).toUpperCase() : "ESTADO DEL PECIO"}
+      value={0.55 + (hashStr(wreck.name + "risk") % 40) / 100}
+      danger={0.6}
+    />
+  );
+
+  // 22-dic: antes una sola pantalla "factsBeat" ciclaba internamente
+  // entre las cifras cada 4s — pero el array `beats` la trataba como UN
+  // beat, así que con 2 cifras ocupaba el mismo hueco que cualquier otra
+  // pantalla sin sumar variedad real. Ahora cada cifra es su propio beat.
+  const factBeats = (wreck.facts ?? []).map((f) => () => <FactCallout value={f.value} label={f.label} />);
+
+  const incidentBeat = () =>
+    wreck.incident ? <IncidentScene kind={wreck.incident.kind} label={wreck.incident.label} /> : null;
+
+  const diveClipSrc = DIVE_CLIPS[hashStr(wreck.name + "dive") % DIVE_CLIPS.length];
+  const showGauges = hashStr(wreck.name + "gauge") % 2 === 0;
+  const diveBeat = () => (
+    <>
+      <FlowDiveClip src={diveClipSrc} />
+      {showGauges && (
+        <>
+          <DepthRuler x={1120} y={120} height={170} startFrame={8} />
+          <AirGauge x={70} y={90} height={180} startFrame={8} durationFrames={160} />
+        </>
+      )}
+    </>
+  );
+
+  const seed = hashStr(wreck.name);
+  const beats = [
+    () => <NauticalMap oceanLabel={wreck.ocean} placeLabel={wreck.place} />,
+    mainVisual,
+    ...extraBeats,
+    diveBeat,
+    riskBeat,
+    ...factBeats,
+    ...(wreck.incident ? [incidentBeat] : []),
+  ];
+  const rotation = seed % beats.length;
+  const orderedBeats = beats.map((_, i) => beats[(i + rotation) % beats.length]);
+
+  // 22-dic, corrección sobre corrección: el documento de tarea es
+  // explícito — NO alargar el beat para rellenar tiempo (la competencia
+  // corta RÁPIDO, 2-6s, nunca sostiene la misma pantalla). La solución al
+  // repetido es SIEMPRE más beats distintos (ver más abajo, array
+  // `beats` ampliado), nunca beats más largos. BEAT_LEN vuelve a ser
+  // corto y fijo, igual que antes de mi intento fallido de estirarlo.
+  const BEAT_LEN = Math.round((5 + (seed % 3)) * fps); // 5-7s, varía por pecio
+  const TOTAL_CYCLE = BEAT_LEN * orderedBeats.length;
+  const sinceIntro = localFrame - introDur;
+  const cyclePos = ((sinceIntro % TOTAL_CYCLE) + TOTAL_CYCLE) % TOTAL_CYCLE;
+  const beatIndex = Math.min(orderedBeats.length - 1, Math.floor(cyclePos / BEAT_LEN));
+  return orderedBeats[beatIndex]();
 };
 
 export const FullVideo: React.FC = () => {
@@ -277,11 +379,14 @@ export const FullVideo: React.FC = () => {
             const idx = wreckCounter;
             return (
               <Sequence key={w.name} from={wStart} durationInFrames={wDur}>
-                <WreckVisual wreck={w} durFrames={wDur} progress={(idx - 1) / (TOTAL_WRECKS - 1)} />
+                <WreckVisual wreck={w} durFrames={wDur} progress={(idx - 1) / (TOTAL_WRECKS - 1)} level={seg.level} />
                 <LevelHud index={idx} total={TOTAL_WRECKS} name={w.name} currentLevel={seg.level} year={w.year} />
               </Sequence>
             );
           })}
+          <Sequence from={0} durationInFrames={Math.min(80, durFrames)}>
+            <LevelVaultTransition level={seg.level} />
+          </Sequence>
         </>
       );
     }

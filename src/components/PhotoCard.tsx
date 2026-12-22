@@ -1,5 +1,5 @@
 import React from "react";
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { FONT_FAMILY } from "../theme";
 
 function hashStr(s: string) {
@@ -143,7 +143,8 @@ export const PhotoCard: React.FC<{
   hullColor?: string;
   bg?: string;
   tiltSign?: 1 | -1;
-}> = ({ caption, credit, hullColor = "#8a929c", tiltSign = -1 }) => {
+  photoSrc?: string;
+}> = ({ caption, credit, hullColor = "#8a929c", tiltSign = -1, photoSrc }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const h = hashStr(caption);
@@ -165,7 +166,7 @@ export const PhotoCard: React.FC<{
 
   // A media escena aparece una etiqueta nueva señalando un dato (nunca
   // todo renderizado desde el fotograma 0).
-  const labelStart = 65;
+  const labelStart = 150; // a mitad de escena, no a los 2s (22-dic)
   const labelIn = spring({ frame: Math.max(0, frame - labelStart), fps, config: { damping: 14 } });
   const labelOpacity = interpolate(labelIn, [0, 1], [0, 1]);
   const labelX = interpolate(labelIn, [0, 1], [-20, 0]);
@@ -192,6 +193,50 @@ export const PhotoCard: React.FC<{
       }}
     />
   );
+
+  // La competencia enseña el barco navegando a pantalla completa, con su
+  // propio cielo y mar ya dibujados en la ilustración: nunca metido en una
+  // foto con cinta ni con sello "ARCHIVO" (eso lo reserva para fotos reales
+  // de gente). Camara con deriva lenta + zoom, nunca estática.
+  if (photoSrc) {
+    const panX = interpolate(frame % 300, [0, 150, 300], [-40, 40, -40]);
+    const kenBurns = 1.08 + 0.09 * Math.sin(frame / 90);
+    return (
+      <div style={{ position: "absolute", inset: 0, overflow: "hidden", background: "#0c1620" }}>
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            transform: `translateX(${panX}px) scale(${kenBurns})`,
+            opacity,
+          }}
+        >
+          <Img src={staticFile(photoSrc)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        </div>
+        {frame >= labelStart && (
+          <div
+            style={{
+              position: "absolute",
+              right: badgeLeft ? "auto" : 60,
+              left: badgeLeft ? 60 : "auto",
+              bottom: 70,
+              opacity: labelOpacity,
+              transform: `translateX(${labelX}px)`,
+              background: "rgba(14,26,43,0.9)",
+              border: "2px solid #ffe07a",
+              borderRadius: 10,
+              padding: "10px 16px",
+              maxWidth: 320,
+            }}
+          >
+            <div style={{ fontFamily: FONT_FAMILY, fontWeight: 700, fontSize: 15, color: "#ffe07a" }}>
+              {badge}
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div style={{ position: "absolute", inset: 0, background: bg, overflow: "hidden" }}>
@@ -240,89 +285,89 @@ export const PhotoCard: React.FC<{
           )}
         </svg>
         <div
-          style={{
-            position: "absolute",
-            left: "50%",
-            top: "42%",
-            transform: `translate(-50%, -50%) scale(${scale * breathe}) rotate(${rotate}deg)`,
-            opacity,
-            width: 460,
-            background: "#f4efe4",
-            borderRadius: 3,
-            boxShadow: "0 28px 48px rgba(0,0,0,0.45)",
-            padding: 18,
-          }}
-        >
-          {frameStyle === 0 && (
-            <>
-              {tape({ left: -14, top: -10, transform: "rotate(-18deg)" })}
-              {tape({ right: -14, top: -10, transform: "rotate(18deg)" })}
-            </>
-          )}
-          {frameStyle === 1 && (
-            <div
-              style={{
-                position: "absolute",
-                right: -10,
-                top: -10,
-                background: "#8a2d2d",
-                color: "#f4efe4",
-                fontFamily: FONT_FAMILY,
-                fontWeight: 800,
-                fontSize: 13,
-                padding: "6px 12px",
-                transform: "rotate(10deg)",
-                border: "2px solid #f4efe4",
-                letterSpacing: 1,
-              }}
-            >
-              ARCHIVO
-            </div>
-          )}
-          {frameStyle === 2 && (
-            <div
-              style={{
-                position: "absolute",
-                left: "50%",
-                top: -16,
-                transform: "translateX(-50%)",
-                width: 18,
-                height: 18,
-                borderRadius: "50%",
-                background: "#c0392b",
-                boxShadow: "0 3px 5px rgba(0,0,0,0.4)",
-              }}
-            />
-          )}
-          <ShipIllustration hullColor={hullColor} seed={caption} frame={frame} />
-          <div
             style={{
-              fontFamily: FONT_FAMILY,
-              fontWeight: 700,
-              fontSize: 20,
-              color: "#23262b",
-              textAlign: "center",
-              marginTop: 16,
+              position: "absolute",
+              left: "50%",
+              top: "42%",
+              transform: `translate(-50%, -50%) scale(${scale * breathe}) rotate(${rotate}deg)`,
+              opacity,
+              width: 460,
+              background: "#f4efe4",
+              borderRadius: 3,
+              boxShadow: "0 28px 48px rgba(0,0,0,0.45)",
+              padding: 18,
             }}
           >
-            {caption}
-          </div>
-          {credit && (
+            {frameStyle === 0 && (
+              <>
+                {tape({ left: -14, top: -10, transform: "rotate(-18deg)" })}
+                {tape({ right: -14, top: -10, transform: "rotate(18deg)" })}
+              </>
+            )}
+            {frameStyle === 1 && (
+              <div
+                style={{
+                  position: "absolute",
+                  right: -10,
+                  top: -10,
+                  background: "#8a2d2d",
+                  color: "#f4efe4",
+                  fontFamily: FONT_FAMILY,
+                  fontWeight: 800,
+                  fontSize: 13,
+                  padding: "6px 12px",
+                  transform: "rotate(10deg)",
+                  border: "2px solid #f4efe4",
+                  letterSpacing: 1,
+                }}
+              >
+                ARCHIVO
+              </div>
+            )}
+            {frameStyle === 2 && (
+              <div
+                style={{
+                  position: "absolute",
+                  left: "50%",
+                  top: -16,
+                  transform: "translateX(-50%)",
+                  width: 18,
+                  height: 18,
+                  borderRadius: "50%",
+                  background: "#c0392b",
+                  boxShadow: "0 3px 5px rgba(0,0,0,0.4)",
+                }}
+              />
+            )}
+            <ShipIllustration hullColor={hullColor} seed={caption} frame={frame} />
             <div
               style={{
                 fontFamily: FONT_FAMILY,
-                fontWeight: 400,
-                fontSize: 10,
-                color: "#7a7468",
+                fontWeight: 700,
+                fontSize: 20,
+                color: "#23262b",
                 textAlign: "center",
-                marginTop: 10,
-                letterSpacing: 0.3,
+                marginTop: 16,
               }}
             >
-              {credit}
+              {caption}
             </div>
-          )}
-        </div>
+            {credit && (
+              <div
+                style={{
+                  fontFamily: FONT_FAMILY,
+                  fontWeight: 400,
+                  fontSize: 10,
+                  color: "#7a7468",
+                  textAlign: "center",
+                  marginTop: 10,
+                  letterSpacing: 0.3,
+                }}
+              >
+                {credit}
+              </div>
+            )}
+          </div>
       </div>
       {frame >= labelStart && (
         <div

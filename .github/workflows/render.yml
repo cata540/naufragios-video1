@@ -33,14 +33,14 @@ jobs:
 
       - name: Renderizar trozo ${{ matrix.chunk }}
         run: |
-          TOTAL=26090
+          TOTAL=26332
           SIZE=$(( (TOTAL + CHUNKS - 1) / CHUNKS ))
           START=$(( ${{ matrix.chunk }} * SIZE ))
           END=$(( START + SIZE - 1 ))
           if [ $END -ge $TOTAL ]; then END=$(( TOTAL - 1 )); fi
           echo "trozo ${{ matrix.chunk }}: frames $START-$END de $TOTAL"
           mkdir -p out
-          npx remotion render src/index.ts FullVideo out/chunk_$(printf %02d ${{ matrix.chunk }}).mp4 \
+          npx remotion render src/index.ts Naufragios out/chunk_$(printf %02d ${{ matrix.chunk }}).mp4 \
             --frames=$START-$END --codec=h264 --crf=18 --pixel-format=yuv420p --concurrency=2
 
       - uses: actions/upload-artifact@v4

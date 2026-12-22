@@ -7,6 +7,7 @@ import { FullSequence } from "./FullSequence";
 import { DiveEntry } from "./DiveEntry";
 import { TestNewScenes } from "./TestNewScenes";
 import { FullVideo } from "./FullVideo";
+import { FullVideo2, segStarts } from "./FullVideo2";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -55,6 +56,14 @@ export const RemotionRoot: React.FC = () => {
         id="FullVideo"
         component={FullVideo}
         durationInFrames={26090}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="Naufragios"
+        component={FullVideo2}
+        durationInFrames={segStarts(30).total}
         fps={30}
         width={1280}
         height={720}
