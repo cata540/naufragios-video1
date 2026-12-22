@@ -2,7 +2,8 @@ import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, OffthreadVideo, staticFile, useCurrentFrame } from "remotion";
 import { BigText, C, Cam, CamKind, NameCard, Pill, rnd, Stamp, Tag, usePop } from "./base";
 import { Blast, FlatShip, Iceberg, Mood, Ocean, Plane, Rain, ShipSpec, Submarine, TorpedoTrail, WaterSpout, Waves } from "./ocean";
-import { Bubbles, FishSchool, ScubaDiver, Seabed, SeabedWreck, Underwater, WreckKind } from "./under";
+import { Bubbles, FishSchool, Seabed, SeabedWreck, Underwater, WreckKind } from "./under";
+import { SwimDiver } from "./diver";
 import { RefMap } from "./map";
 import { FONT_FAMILY, LEVELS } from "../theme";
 
@@ -249,7 +250,7 @@ export const ShotWreck: React.FC<
             ))}
           {frame >= dIn &&
             Array.from({ length: divers }).map((_, i) => (
-              <ScubaDiver key={i} x={(i % 2 === 0 ? -60 : 1180) + 0} y={250 + i * 70} flip={i % 2 === 1} seed={seed + i} drift={2.2} scale={0.85} />
+              <SwimDiver key={i} x={i % 2 === 0 ? -120 + (frame - dIn) * 2.4 : 1400 - (frame - dIn) * 2.4} y={250 + i * 70} flip={i % 2 === 1} seed={seed + i} torch scale={0.45} />
             ))}
         </Underwater>
       </Cam>
@@ -296,7 +297,7 @@ export const ShotDepth: React.FC<P & { meters: number; wreck: WreckKind; label?:
           </div>
           <SeabedWreck kind={wreck} x={760} y={worldH - 170} width={620} seed={seed} />
           <FishSchool seed={seed} y={700} count={7} />
-          <ScubaDiver x={640} y={600 + t * (worldH - 1100)} seed={seed} drift={0} scale={0.8} />
+          <SwimDiver x={640} y={600 + t * (worldH - 1100)} seed={seed} tilt={80} scale={0.5} />
         </div>
       </Cam>
       <div

@@ -29,6 +29,8 @@ import {
   ShotWreath,
   ShotWreck,
 } from "./ref/shots";
+import { ShotAscent, ShotCemetery, ShotCourt, ShotDiveIn, ShotExplore, ShotGov, ShotIcons, ShotLab, ShotLocked, ShotNewspaper, ShotROV, ShotRadar, ShotTV, ShotYou } from "./ref/shots2";
+import { ShotBinocular, ShotBuoy, ShotCrane, ShotCrowd, ShotPie, ShotRadio, ShotSize, ShotSpot, ShotVault } from "./ref/shots3";
 
 type Sent = { seg: number; dur: number; sentences: { text: string; start: number; end: number }[] };
 const SEG_DATA = SENTENCES as unknown as Sent[];
@@ -130,6 +132,52 @@ const ShotView: React.FC<{ s: PlacedShot }> = ({ s }) => {
       return <ShotMap {...p} level={LEVEL_OF_SEG[s.seg] ?? 1} />;
     case "number":
       return <ShotNumber {...p} />;
+    case "diveIn":
+      return <ShotDiveIn {...p} />;
+    case "ascent":
+      return <ShotAscent {...p} />;
+    case "explore":
+      return <ShotExplore {...p} />;
+    case "you":
+      return <ShotYou {...p} />;
+    case "cemetery":
+      return <ShotCemetery {...p} />;
+    case "newspaper":
+      return <ShotNewspaper {...p} />;
+    case "radar":
+      return <ShotRadar {...p} />;
+    case "court":
+      return <ShotCourt {...p} />;
+    case "lab":
+      return <ShotLab {...p} />;
+    case "tv":
+      return <ShotTV {...p} />;
+    case "rov":
+      return <ShotROV {...p} />;
+    case "icons":
+      return <ShotIcons {...p} />;
+    case "gov":
+      return <ShotGov {...p} />;
+    case "locked":
+      return <ShotLocked {...p} />;
+    case "vault":
+      return <ShotVault {...p} />;
+    case "pie":
+      return <ShotPie {...p} />;
+    case "crowd":
+      return <ShotCrowd {...p} />;
+    case "radio":
+      return <ShotRadio {...p} />;
+    case "size":
+      return <ShotSize {...p} />;
+    case "crane":
+      return <ShotCrane {...p} />;
+    case "binocular":
+      return <ShotBinocular {...p} />;
+    case "buoy":
+      return <ShotBuoy {...p} />;
+    case "spot":
+      return <ShotSpot {...p} />;
     default:
       throw new Error(`Plano desconocido: ${spec.k}`);
   }

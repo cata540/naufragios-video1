@@ -46,14 +46,14 @@ export const TIMELINE: Spec[][][] = [
   [
     [{ k: "doc", title: "Permiso", lines: ["Inmersión en pecio", "Firma y sello"], stamp: "NIVEL 1", stampColor: "#2f8a4a" }],
     [{ k: "wreath", mood: "dusk", o: { text: "UNA TUMBA", pill: "NIVEL 2", pillColor: "dark" } }],
-    [{ k: "person", look: "navy", name: "Centinela", role: "Vigilando turno tras turno", place: "deck", mood: "night", o: { pill: "NIVEL 3" } }],
-    [{ k: "wreck", kind: "sub", deep: 0.85, o: { text: "NADIE SABE DÓNDE ESTÁ", pill: "NIVEL 4", pillColor: "dark" } }],
+    [{ k: "crowd", kind: "guards", mood: "night", label: "Nivel 3 · gente vigilando" }],
+    [{ k: "spot", kind: "sub", o: { text: "NADIE SABE DÓNDE ESTÁ", pill: "NIVEL 4", pillColor: "dark" } }],
     [{ k: "doc", title: "Tratado", lines: ["Varios países", "a la vez"], stamp: "NIVEL 5", stampColor: "#2f6dd9", flags: [US, UK, FR] }],
     [{ k: "blast", o: { pill: "NIVEL 6 · PELIGRO", pillColor: "red" } }],
-    [{ k: "wreck", kind: "liner", divers: 2, o: { text: "LAS NORMAS", sub: "NO ESTÁN PARA FASTIDIARTE EL BUCEO" } }],
+    [{ k: "you", current: 1, o: { pill: "LAS NORMAS NO ESTÁN PARA FASTIDIARTE", pillColor: "red", pillY: 640 } }],
     [
       { k: "wreck", kind: "warship", deep: 0.5, o: { text: "SIGUEN DENTRO", pill: "LA GENTE QUE IBA A BORDO", pillColor: "dark" } },
-      { k: "wreath", mood: "night", o: { text: "CIENTOS DE TUMBAS" } },
+      { k: "cemetery", label: "Cientos de tumbas" },
       { k: "number", value: "DÉCADAS", label: "y todavía pueden hacerte daño", under: true },
     ],
     [
@@ -65,7 +65,7 @@ export const TIMELINE: Spec[][][] = [
       { k: "levels", highlight: 4, upTo: 0, o: { text: "NIVEL 4", sub: "NI EL GOBIERNO TE DICE DÓNDE ESTÁ", textTop: 480 } },
     ],
     [
-      { k: "sail", mood: "night", ship: TIT, o: { text: "DOS DE LOS MÁS VIGILADOS" } },
+      { k: "locked", kinds: ["liner", "liner"], o: { text: "DOS DE LOS MÁS VIGILADOS" } },
       { k: "timeline", marks: [{ year: "HUNDIDOS", label: "dos pecios" }, { year: "DÉCADAS DESPUÉS", label: "explorados" }] },
       { k: "wreck", kind: "liner", broken: true, divers: 1, o: { text: "LA MISMA PERSONA" } },
     ],
@@ -84,21 +84,21 @@ export const TIMELINE: Spec[][][] = [
       { k: "sinking", mood: "day", ship: LUS, o: { text: "18 MINUTOS" } },
       { k: "dots", count: "~1.200", caption: "muertos", sub: "más de 100 estadounidenses", filled: 1 },
       { k: "photo", src: "photos/rms_lusitania.jpg", caption: "RMS Lusitania", mood: "dusk" },
-      { k: "timeline", marks: [{ year: "1915", label: "hundimiento" }, { year: "1917", label: "EE. UU. entra en la guerra" }] },
+      { k: "newspaper", head: "Lusitania hundido", kicker: "EDICIÓN EXTRA", date: "8 MAYO 1915", o: { pill: "INDIGNACIÓN EN EE. UU.", pillColor: "red", pillY: 620 } },
     ],
     [
       { k: "person", look: "pilot", name: "Gregg Bemis", role: "Inversor, piloto y abogado", place: "office", prop: "papers", o: { pill: "1968" } },
       { k: "doc", title: "Derechos del pecio", lines: ["RMS Lusitania", "Comprador: G. Bemis", "Cifra simbólica"], stamp: "VENDIDO", stampColor: "#2f6dd9" },
-      { k: "number", value: "1", label: "único dueño legal", under: true },
+      { k: "pie", to: 1, label: "Único dueño: Gregg Bemis" },
     ],
     [{ k: "wreck", kind: "liner", tilt: -4, o: { text: "ERES SU DUEÑO", textTop: 100 } }],
     [
       { k: "doc", title: "Patrimonio nacional", seal: "IRLANDA 1995", lines: ["RMS Lusitania", "Protección total"], stamp: "PROTEGIDO", stampColor: "#2f8a4a" },
-      { k: "wreck", kind: "liner", divers: 1, o: { pill: "PERMISO PARA BUCEARLO", pill2: "PERMISO PARA FILMARLO", pill2Color: "blue" } },
+      { k: "icons", items: [{ label: "Bucear", icon: "dive" }, { label: "Filmar", icon: "film" }, { label: "Sacar nada", icon: "take" }], o: { text: "SIN PERMISO, NADA" } },
       { k: "person", look: "diver", name: "El propio dueño", role: "Necesita permiso para sacar nada", place: "underwater", prop: "camera" },
     ],
     [
-      { k: "doc", title: "Tribunales irlandeses", lines: ["Bemis contra el Estado"], stamp: "RECURSO", gavel: true },
+      { k: "court", label: "Bemis contra el Estado irlandés", o: { pill: "AÑOS DE TRIBUNALES", pillColor: "dark" } },
       { k: "wreck", kind: "cargo", cargo: true, deep: 0.4, tags: [{ text: "¿Munición?", x: 900, y: 300, tx: 790, ty: 470 }], o: { text: "CONTRABANDO OCULTO", textTop: 90 } },
       { k: "sail", mood: "night", ship: LUS, dir: -1, o: { text: "EL GOBIERNO LO NEGÓ", pill: "DURANTE AÑOS", pillColor: "dark" } },
     ],
@@ -115,7 +115,7 @@ export const TIMELINE: Spec[][][] = [
     [
       { k: "sail", mood: "dusk", ship: HOSP, dir: -1, o: { text: "BUQUE HOSPITAL" } },
       { k: "number", value: "0", label: "pasajeros civiles", mood: "day", ship: HOSP },
-      { k: "timeline", marks: [{ year: "1914", label: "botado" }, { year: "1915", label: "buque hospital" }, { year: "1916", label: "hundido" }] },
+      { k: "size", ship: HOSP, value: "269 M", label: "Más grande que el Titanic" },
     ],
     [
       { k: "attack", mood: "day", ship: HOSP, kind: "mine", o: { pill: "21 NOV 1916", pill2: "UNA SOLA MINA" } },
@@ -124,10 +124,10 @@ export const TIMELINE: Spec[][][] = [
     ],
     [{ k: "person", look: "cap", name: "Jacques Cousteau", role: "Lo localiza en 1975", place: "deck", mood: "day", prop: "camera" }],
     [
-      { k: "depth", meters: 120, wreck: "liner", label: "Britannic, tumbado de lado" },
+      { k: "diveIn", mood: "day", o: { text: "HMHS BRITANNIC", textTop: 520, pill: "120 M · DE LADO", pillColor: "dark", pillY: 620 } },
       { k: "doc", title: "Permiso de inmersión", seal: "GRECIA", lines: ["Inmersión técnica", "Expediciones serias"], stamp: "APROBADO", stampColor: "#2f8a4a" },
       { k: "person", look: "diver", name: "Carl Spencer", role: "Muere en 2009 filmando el Britannic", place: "underwater" },
-      { k: "wreck", kind: "liner", tilt: -6, divers: 1, deep: 0.5, o: { text: "DESCOMPRESIÓN", pill: "CON TODOS LOS PERMISOS", pillColor: "red" } },
+      { k: "ascent", o: { pill: "CON TODOS LOS PERMISOS", pillColor: "red" } },
     ],
     [
       { k: "map", wreck: "SS Thistlegorm", index: 3, label: "Ras Mohammed, Egipto" },
@@ -138,13 +138,13 @@ export const TIMELINE: Spec[][][] = [
     ],
     [
       { k: "doc", title: "Reserva marina", seal: "RAS MOHAMMED", lines: ["Permiso obligatorio"], stamp: "PERMISO", stampColor: "#2f6dd9" },
-      { k: "wreck", kind: "cargo", divers: 4, o: { text: "MILES DE ALETAS" } },
+      { k: "explore", kind: "cargo", n: 3, o: { text: "MILES DE ALETAS" } },
       { k: "number", value: "AÑO TRAS AÑO", label: "el casco se desgasta", under: true },
     ],
   ],
   // 3 · NIVEL 2 — Le Joola (2-6), Goya (7-9), Doña Paz (10-11)
   [
-    [{ k: "levels", highlight: 2, upTo: 2 }],
+    [{ k: "vault", level: 2, caption: "Es una tumba" }],
     [{ k: "doc", title: "Ley", lines: ["Naufragio protegido"], stamp: "NO SE TOCA", gavel: true }],
     [{ k: "map", wreck: "MV Le Joola", index: 4, label: "Costa de Gambia", o: { pill: "26 SEPT 2002", pillY: 110 } }],
     [
@@ -158,8 +158,8 @@ export const TIMELINE: Spec[][][] = [
     ],
     [
       { k: "wreck", kind: "ferry", upsideDown: true, deep: 0.3, o: { text: "NUNCA FUE LEVANTADO" } },
-      { k: "doc", title: "Senegal", seal: "LEY", lines: ["Zona del MV Le Joola"], stamp: "TUMBA OFICIAL" },
-      { k: "person", look: "navy", name: "Guardacostas", role: "Bucear sin autorización es delito", place: "deck", mood: "day" },
+      { k: "gov", label: "Gobierno de Senegal", flag: ["#2f8a4a", "#e7c25a", "#c8302a"], o: { pill: "TUMBA OFICIAL POR LEY", pillColor: "red" } },
+      { k: "binocular", ship: { kind: "tug" }, label: "Bucear sin autorización es delito" },
     ],
     [{ k: "timeline", marks: [{ year: "2002", label: "Le Joola" }, { year: "DESPUÉS", label: "nuevas normas en África Occidental" }] }],
     [
@@ -188,13 +188,13 @@ export const TIMELINE: Spec[][][] = [
     [
       { k: "wreck", kind: "ferry", deep: 0.6, o: { text: "CEMENTERIO MARINO" } },
       { k: "doc", title: "Autoridades filipinas", lines: ["Zona del MV Doña Paz"], stamp: "NO ES UNA ATRACCIÓN", flags: [PH] },
-      { k: "wreath", mood: "dusk", o: { text: "UN LUGAR SAGRADO" } },
+      { k: "crowd", mood: "dusk", label: "Un lugar sagrado para las familias" },
     ],
   ],
   // 4 · NIVEL 3 — Bretagne (2-5), USS Utah (6-12)
   [
-    [{ k: "levels", highlight: 3, upTo: 3 }],
-    [{ k: "person", look: "navy", name: "Centinela", role: "Personas de verdad vigilando", place: "deck", mood: "dusk" }],
+    [{ k: "vault", level: 3, caption: "Hay gente vigilando" }],
+    [{ k: "radar", blips: 3, label: "Personas de verdad vigilando" }],
     [{ k: "map", wreck: "Bretagne", index: 7, label: "Mers-el-Kébir, Argelia" }],
     [
       { k: "photo", src: "photos/bretagne.jpg", caption: "Acorazado Bretagne", mood: "day" },
@@ -208,7 +208,7 @@ export const TIMELINE: Spec[][][] = [
       { k: "number", value: "1.297", label: "marineros franceses muertos", mood: "dusk", ship: WAR },
     ],
     [
-      { k: "doc", title: "Tumba de guerra", seal: "FRANCIA", lines: ["Acorazado Bretagne"], stamp: "PROTEGIDA", stampColor: "#2f8a4a" },
+      { k: "cemetery", flag: FR, label: "Francia · tumba de guerra protegida" },
       { k: "wreath", mood: "dusk", ship: WAR, flag: FR, o: { text: "CADA ANIVERSARIO" } },
       { k: "sail", mood: "day", ship: WAR, second: WAR, o: { text: "UN ANTIGUO ALIADO" } },
     ],
@@ -249,7 +249,7 @@ export const TIMELINE: Spec[][][] = [
     ],
     [
       { k: "depth", meters: 1500, wreck: "sub", label: "U-166" },
-      { k: "wreck", kind: "sub", deep: 0.75, divers: 0, o: { text: "ROBOTS SUBMARINOS", pill: "2001" } },
+      { k: "rov", kind: "sub", o: { text: "ROBOTS SUBMARINOS", pill: "2001" } },
       { k: "map", wreck: "U-166", index: 9, label: "Delta del Misisipi", view: "zoom" },
     ],
     [
@@ -266,17 +266,17 @@ export const TIMELINE: Spec[][][] = [
       { k: "timeline", marks: [{ year: "1968", label: "se hunde" }, { year: "1974", label: "proyecto Azorian" }] },
       { k: "claw", o: { pill: "PROYECTO AZORIAN", pillColor: "dark" } },
       { k: "person", look: "pilot", name: "Howard Hughes", role: "Su dinero, la tapadera", place: "office" },
-      { k: "doc", title: "Minería submarina", lines: ["Barco gigante", "Operación civil"], stamp: "FALSO" },
+      { k: "newspaper", head: "Minería en el fondo del mar", kicker: "PORTADA", date: "1974", o: { stamp: "FALSO" } },
       { k: "sail", mood: "night", ship: RESEARCH, o: { text: "SIN QUE MOSCÚ SE ENTERARA" } },
     ],
     [
       { k: "wreck", kind: "sub", broken: true, deep: 0.5, o: { text: "SOLO UNA PARTE" } },
       { k: "wreath", mood: "night", o: { text: "SEPULTURA MILITAR EN EL MAR" } },
-      { k: "person", look: "navy", name: "Grabado en vídeo", role: "Entregado a Rusia décadas después", place: "deck", mood: "dusk", prop: "camera" },
+      { k: "tv", scene: "burial", o: { pill: "GRABADO EN VÍDEO", pill2: "ENTREGADO A RUSIA DÉCADAS DESPUÉS", pillY: 620 } },
     ],
     [
       { k: "map", wreck: "K-129", index: 10, label: "Ubicación: clasificada", view: "zoom", secret: true },
-      { k: "doc", title: "CIA", lines: ["Expediente K-129"], stamp: "CLASIFICADO" },
+      { k: "gov", label: "CIA · expediente K-129", flag: US, o: { stamp: "CLASIFICADO" } },
       { k: "number", value: "+50", label: "años en secreto", mood: "night" },
     ],
     [{ k: "levels", highlight: 4, upTo: 4, o: { text: "NI PERMISO NI TRATADO", textTop: 80 } }],
@@ -289,7 +289,7 @@ export const TIMELINE: Spec[][][] = [
   [
     [
       { k: "wreck", kind: "warship", deep: 0.4, o: { text: "¿DEMASIADO?", sub: "PARA CHATARRA OXIDADA" } },
-      { k: "doc", title: "Permisos · Tratados", lines: ["Coordenadas secretas"], stamp: "¿EXAGERADO?", stampColor: "#1b2233" },
+      { k: "you", current: 4, o: { pill: "¿EXAGERADO?", pillColor: "red", pillY: 640 } },
     ],
     [{ k: "sail", mood: "storm", ship: WAR, o: { text: "MIRA LO QUE PASA", pill: "SIN VIGILANCIA", pillColor: "red" } }],
     [
@@ -299,9 +299,9 @@ export const TIMELINE: Spec[][][] = [
       { k: "photo", src: "photos/repulse.jpg", caption: "HMS Repulse", mood: "dusk" },
       { k: "dots", count: "+840", caption: "marineros muertos", filled: 1 },
     ],
-    [{ k: "doc", title: "Ley británica", seal: "UK", lines: ["Prince of Wales", "Repulse"], stamp: "TUMBA DE GUERRA", stampColor: "#2f8a4a" }],
+    [{ k: "gov", label: "Ley británica", flag: UK, dome: true, o: { pill: "TUMBAS DE GUERRA", pillColor: "dark" } }],
     [
-      { k: "timeline", marks: [{ year: "1941", label: "hundidos" }, { year: "2014", label: "saqueados" }] },
+      { k: "newspaper", head: "Pecios saqueados", kicker: "ÚLTIMA HORA", date: "2014" },
       { k: "wreck", kind: "warship", broken: true, deep: 0.3, o: { text: "AGUJEREADOS", pill: "DESMANTELADOS", pillColor: "red" } },
       { k: "loot", o: { pill: "SAQUEO ILEGAL", pillColor: "red", pill2: "VENDIDO COMO CHATARRA", pill2Color: "dark" } },
       { k: "number", value: "CIENTOS", label: "de hombres, sin descanso", under: true },
@@ -317,12 +317,13 @@ export const TIMELINE: Spec[][][] = [
     [
       { k: "map", wreck: "RMS Titanic", index: 11, label: "Atlántico Norte", o: { pill: "15 ABRIL 1912", pillY: 110 } },
       { k: "attack", mood: "night", ship: TIT, kind: "iceberg", o: { pill: "VIAJE INAUGURAL" } },
+      { k: "radio", ship: TIT, label: "Últimas llamadas de socorro", bubble: "¡CQD! ¡SOS!" },
       { k: "dots", count: "+1.500", caption: "muertos", filled: 1 },
     ],
     [
       { k: "person", look: "scientist", name: "Robert Ballard", role: "Oceanógrafo · lo encuentra en 1985", place: "deck", mood: "day" },
       { k: "wreck", kind: "liner", broken: true, deep: 0.6, o: { text: "PARTIDO EN DOS", pill: "600 M ENTRE SECCIONES", pillColor: "dark" } },
-      { k: "depth", meters: 3800, wreck: "liner", label: "RMS Titanic" },
+      { k: "crane", wreck: "liner", label: "Robots a 3.800 m de profundidad" },
     ],
     [
       { k: "question", mood: "dusk", reveal: true, o: { text: "EL MISMO HOMBRE", textTop: 80 } },
@@ -337,17 +338,17 @@ export const TIMELINE: Spec[][][] = [
     ],
     [
       { k: "doc", title: "Convenio UNESCO", seal: "UNESCO", lines: ["Patrimonio cultural", "subacuático"], stamp: "2001", stampColor: "#2f6dd9" },
-      { k: "timeline", marks: [{ year: "1912", label: "hundimiento" }, { year: "2001", label: "convenio firmado" }, { year: "2012", label: "aplicado" }] },
+      { k: "lab", object: "bell", o: { pill: "PATRIMONIO CULTURAL", pillColor: "blue" } },
       { k: "wreck", kind: "liner", broken: true, deep: 0.5, tilt: 3, o: { text: "100 AÑOS DESPUÉS" } },
     ],
     [
       { k: "doc", title: "Acuerdo internacional", lines: ["EE. UU. · Reino Unido", "Francia · Canadá"], stamp: "FIRMADO", stampColor: "#2f6dd9", flags: [US, UK, FR, CA] },
-      { k: "levels", highlight: 5, upTo: 5 },
+      { k: "vault", level: 5, caption: "Lo protege un tratado" },
     ],
     [
       { k: "doc", title: "Permiso de inmersión", lines: ["Expedición privada"], stamp: "APROBADO", stampColor: "#2f8a4a" },
       { k: "wreck", kind: "liner", broken: true, divers: 1, deep: 0.4, tags: [{ text: "Casco: no tocar", x: 300, y: 240, tx: 420, ty: 480 }, { text: "Objetos: no sacar", x: 980, y: 250, tx: 860, ty: 480 }] },
-      { k: "doc", title: "Autorización científica", lines: ["Aparte del permiso"], stamp: "DENEGADA" },
+      { k: "lab", object: "propeller", o: { pill: "AUTORIZACIÓN CIENTÍFICA", stamp: "DENEGADA" } },
       { k: "number", value: "2", label: "puertas que cruzar", mood: "night", ship: RESEARCH },
     ],
     [{ k: "sinking", mood: "night", ship: TIT, o: { text: "LA ÚLTIMA PUERTA" } }],
@@ -355,7 +356,7 @@ export const TIMELINE: Spec[][][] = [
   // 8 · NIVEL 6 — Andrea Doria (1-3), Kielce (4-9)
   [
     [
-      { k: "levels", highlight: 6, upTo: 6 },
+      { k: "vault", level: 6, caption: "El peligro es el propio pecio" },
       { k: "sail", mood: "storm", ship: KIEL, o: { text: "NI GOBIERNO · NI TRATADO · NI DUEÑO", textSize: 36 } },
     ],
     [
@@ -364,9 +365,9 @@ export const TIMELINE: Spec[][][] = [
       { k: "number", value: "46", label: "muertos", mood: "night", ship: DORIA },
     ],
     [
-      { k: "depth", meters: 70, wreck: "liner", label: "Andrea Doria, de lado" },
+      { k: "diveIn", mood: "dusk", boat: { kind: "research" }, o: { text: "ANDREA DORIA", textTop: 520, pill: "70 M", pillColor: "dark", pillY: 620 } },
       { k: "wreck", kind: "liner", tilt: -8, divers: 1, deep: 0.6, tags: [{ text: "Corrientes extremas", x: 300, y: 220, tx: 430, ty: 380 }, { text: "Visibilidad casi nula", x: 960, y: 230, tx: 860, ty: 400 }] },
-      { k: "person", look: "diver", name: "Buceadores experimentados", role: "Más de una decena han muerto", place: "underwater" },
+      { k: "explore", kind: "liner", n: 2, deep: 0.7, o: { name: "Buceadores experimentados", role: "Más de una decena han muerto" } },
       { k: "wreck", kind: "liner", broken: true, deep: 0.7, o: { text: "COLAPSÁNDOSE" } },
       { k: "number", value: "+10", label: "buceadores muertos", under: true },
     ],
@@ -384,7 +385,7 @@ export const TIMELINE: Spec[][][] = [
     ],
     [
       { k: "map", wreck: "SS Kielce", index: 13, label: "Zona vigilada", view: "zoom", secret: true },
-      { k: "sail", mood: "day", ship: RESEARCH, o: { text: "SEÑALIZADA SIEMPRE" } },
+      { k: "buoy", mood: "day", wreck: "cargo", label: "Zona señalizada siempre" },
       { k: "number", value: "CIENTOS DE M", label: "de agua y metralla", mood: "day" },
     ],
     [{ k: "wreck", kind: "cargo", deep: 0.8, o: { text: "NADIE TE LO PROHÍBE" } }],
@@ -401,7 +402,7 @@ export const TIMELINE: Spec[][][] = [
   [
     [
       { k: "levels", upTo: 6, o: { text: "6 NIVELES · 13 PECIOS", textTop: 80 } },
-      { k: "wreck", kind: "liner", broken: true, divers: 2, o: { text: "¿ABRIRLOS?" } },
+      { k: "explore", kind: "liner", broken: true, n: 2, o: { text: "¿ABRIRLOS?" } },
       { k: "wreath", mood: "night", o: { text: "¿O DEJARLOS EN PAZ?" } },
     ],
     [{ k: "comments", items: ["¿Abrirlos al público?", "¿Dejarlos en paz?"], o: { text: "DÓNDE TRAZAS LA LÍNEA", textTop: 60 } }],
