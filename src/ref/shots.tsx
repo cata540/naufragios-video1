@@ -597,12 +597,12 @@ export const ShotPhoto: React.FC<P & { src: string; caption: string; mood?: Mood
 // ---------------------------------------------------------------- memorial / corona
 export const ShotWreath: React.FC<P & { mood?: Mood; o?: Over; ship?: ShipSpec; flag?: string[] }> = ({ dur, cam, seed, mood = "dusk", o = {}, ship, flag }) => {
   const frame = useCurrentFrame();
-  const wP = usePop(Math.round(dur * 0.3), 14);
+  const wP = usePop(3, 14);
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <Cam kind={cam} dur={dur}>
         <Ocean mood={mood} horizon={360} waterY={560} seed={seed}>
-          {ship && <FlatShip spec={ship} x={340 + frame * 0.4} waterY={445} width={300} seed={seed} />}
+          <FlatShip spec={ship ?? { kind: (["tug", "research", "warship"] as const)[seed % 3] }} x={300 + frame * 0.5} waterY={445} width={ship ? 300 : 230} seed={seed} />
           {flag && (
             <svg width={120} height={240} style={{ position: "absolute", left: 1000, top: 250 }}>
               <line x1={10} y1={0} x2={10} y2={240} stroke={C.ink} strokeWidth={5} />
@@ -611,7 +611,7 @@ export const ShotWreath: React.FC<P & { mood?: Mood; o?: Over; ship?: ShipSpec; 
               ))}
             </svg>
           )}
-          <svg width={260} height={120} style={{ position: "absolute", left: 640 - 130, top: 520 + Math.sin(frame / 15) * 5, transform: `scale(${wP})`, transformOrigin: "50% 50%" }}>
+          <svg width={260} height={120} style={{ position: "absolute", left: 640 - 130, top: 520 + Math.sin(frame / 15) * 5, transform: `scale(${wP * 1.5})`, transformOrigin: "50% 50%" }}>
             <ellipse cx={130} cy={60} rx={120} ry={38} fill="#2f6b3a" stroke={C.ink} strokeWidth={4} />
             <ellipse cx={130} cy={58} rx={70} ry={18} fill="#163754" stroke={C.ink} strokeWidth={3} />
             {Array.from({ length: 12 }).map((_, i) => {
@@ -1037,8 +1037,8 @@ export const ShotComments: React.FC<P & { o?: Over; items: string[] }> = ({ dur,
 
 export const ShotSubscribe: React.FC<P & { o?: Over; mood?: Mood; ship?: ShipSpec }> = ({ dur, cam, seed, o = {}, mood = "night", ship = { kind: "liner", funnels: 4 } }) => {
   const frame = useCurrentFrame();
-  const p = usePop(Math.round(dur * 0.2), 9);
-  const bell = usePop(Math.round(dur * 0.5), 7);
+  const p = usePop(3, 9);
+  const bell = usePop(Math.round(dur * 0.3), 7);
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <Cam kind={cam} dur={dur}>
@@ -1087,7 +1087,7 @@ export const ShotNumber: React.FC<P & { value: string; label: string; mood?: Moo
     </Underwater>
   ) : (
     <Ocean mood={mood} horizon={400} waterY={560} seed={seed}>
-      {ship && <FlatShip spec={ship} x={640 + frame * 0.6} waterY={560} width={460} seed={seed} lights={false} />}
+      <FlatShip spec={ship ?? { kind: (["warship", "cargo", "liner", "research"] as const)[seed % 4] }} x={(ship ? 640 : 380) + frame * 0.6} waterY={560} width={ship ? 460 : 380} seed={seed} lights={!ship} />
     </Ocean>
   );
   return (
