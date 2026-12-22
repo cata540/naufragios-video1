@@ -211,7 +211,7 @@ export const FullVideo2: React.FC = () => {
                   </Sequence>
                 );
               })}
-            <Audio src={staticFile(`voice/l_${String(seg).padStart(2, "0")}.mp3`)} />
+            <Audio src={staticFile(`voice/l_${String(seg).padStart(2, "0")}.mp3`)} volume={1.4} />
           </Sequence>
         );
       })}
