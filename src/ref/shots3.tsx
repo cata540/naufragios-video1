@@ -14,7 +14,7 @@ const Ov: React.FC<{ o: Over; dur: number }> = ({ o, dur }) => {
   const c = Math.round(dur * 0.62);
   return (
     <>
-      {o.text && <BigText text={o.text} sub={o.sub} at={a} top={Math.max(o.textTop ?? 140, 130)} size={o.textSize ?? 46} />}
+      {o.text && <BigText text={o.text} sub={o.sub} at={a} top={Math.max(o.textTop ?? 140, 130)} size={o.textSize ?? 40} />}
       {o.pill && <Pill text={o.pill} color={o.pillColor ?? "blue"} at={o.text ? b : a} y={o.pillY ?? (o.text ? 300 : 150)} />}
       {o.pill2 && <Pill text={o.pill2} color={o.pill2Color ?? "red"} at={c} y={(o.pillY ?? (o.text ? 300 : 150)) + 70} />}
       {o.name && <NameCard name={o.name} role={o.role ?? ""} at={b} />}
@@ -27,7 +27,7 @@ const Label: React.FC<{ text: string; at?: number; bottom?: number }> = ({ text,
   const p = usePop(at, 12);
   return (
     <div style={{ position: "absolute", left: 0, right: 0, bottom, textAlign: "center", opacity: p, transform: `translateY(${(1 - p) * 24}px)` }}>
-      <span style={{ background: "rgba(20,27,41,0.94)", color: "#fff", fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 24, padding: "8px 24px", borderRadius: 8, letterSpacing: 1 }}>{text.toUpperCase()}</span>
+      <span style={{ background: "rgba(20,27,41,0.94)", color: "#fff", fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 20, padding: "8px 24px", borderRadius: 8, letterSpacing: 1 }}>{text.toUpperCase()}</span>
     </div>
   );
 };
@@ -74,12 +74,12 @@ export const ShotVault: React.FC<P & { level: number; caption: string }> = ({ du
         </svg>
       </Cam>
       <div style={{ position: "absolute", left: 0, right: 0, top: 70, textAlign: "center", transform: `scale(${tP})` }}>
-        <span style={{ display: "inline-block", fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 46, color: "#fff", padding: "6px 26px", border: `4px solid ${lv.color}`, borderRadius: 12, background: "rgba(14,20,30,0.9)" }}>
+        <span style={{ display: "inline-block", fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 40, color: "#fff", padding: "6px 26px", border: `4px solid ${lv.color}`, borderRadius: 12, background: "rgba(14,20,30,0.9)" }}>
           NIVEL {level}
           <span style={{ fontSize: 22, color: "#8b96a3" }}> /6</span>
         </span>
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, bottom: 90, textAlign: "center", opacity: cP, transform: `translateY(${(1 - cP) * 20}px)`, fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 40, color: lv.color, letterSpacing: 1 }}>
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 90, textAlign: "center", opacity: cP, transform: `translateY(${(1 - cP) * 20}px)`, fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 30, color: lv.color, letterSpacing: 1 }}>
         {caption.toUpperCase()}
       </div>
     </AbsoluteFill>
@@ -107,7 +107,7 @@ export const ShotPie: React.FC<P & { to: number; label: string; o?: Over }> = ({
           ) : (
             <path d={`M150 150 L150 30 A120 120 0 ${v > 0.5 ? 1 : 0} 1 ${150 + end[0]} ${150 + end[1]} Z`} fill="#f0c93a" />
           )}
-          <text x={150} y={164} textAnchor="middle" fontFamily={FONT_FAMILY} fontWeight={800} fontSize={42} fill={C.ink}>
+          <text x={150} y={164} textAnchor="middle" fontFamily={FONT_FAMILY} fontWeight={800} fontSize={34} fill={C.ink}>
             {Math.round(v * 100)}%
           </text>
         </svg>
@@ -176,7 +176,7 @@ export const ShotRadio: React.FC<P & { ship: ShipSpec; label: string; bubble?: s
         <FlatShip spec={ship} x={560} waterY={472} width={560} seed={seed} />
       </Cam>
       {bubble && (
-        <div style={{ position: "absolute", right: 90, top: 170, transform: `scale(${bP})`, transformOrigin: "0% 100%", background: "#fff", border: `4px solid ${C.ink}`, borderRadius: 26, padding: "16px 26px", fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 30, color: C.ink, maxWidth: 380, textAlign: "center" }}>
+        <div style={{ position: "absolute", right: 90, top: 170, transform: `scale(${bP})`, transformOrigin: "0% 100%", background: "#fff", border: `4px solid ${C.ink}`, borderRadius: 26, padding: "16px 26px", fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 24, color: C.ink, maxWidth: 380, textAlign: "center" }}>
           {bubble.toUpperCase()}
         </div>
       )}
@@ -204,7 +204,7 @@ export const ShotSize: React.FC<P & { ship: ShipSpec; value: string; label: stri
           <line x1={320} y1={60} x2={320 + 760 * m} y2={60} stroke="#f0c93a" strokeWidth={5} />
           <line x1={320} y1={40} x2={320} y2={80} stroke="#f0c93a" strokeWidth={5} />
           {m > 0.98 && <line x1={1080} y1={40} x2={1080} y2={80} stroke="#f0c93a" strokeWidth={5} />}
-          <text x={700} y={38} textAnchor="middle" fontFamily={FONT_FAMILY} fontWeight={800} fontSize={38} fill="#f0c93a" opacity={m}>
+          <text x={700} y={38} textAnchor="middle" fontFamily={FONT_FAMILY} fontWeight={800} fontSize={30} fill="#f0c93a" opacity={m}>
             {value}
           </text>
         </svg>
@@ -259,7 +259,7 @@ export const ShotMoney: React.FC<P & { amount: string; o?: Over }> = ({ dur, cam
       <Cam kind={cam} dur={dur}>
         <div style={{ position: "absolute", inset: -80, background: "linear-gradient(#6b4a36, #4a3326)" }} />
         <div style={{ position: "absolute", left: 300, top: 170, width: 300, height: 380, background: "#f4efe2", border: `3px solid ${C.ink}`, transform: "rotate(-4deg)", padding: 24, fontFamily: FONT_FAMILY }}>
-          <div style={{ fontWeight: 800, fontSize: 30, color: C.ink, textAlign: "center" }}>MULTA</div>
+          <div style={{ fontWeight: 800, fontSize: 24, color: C.ink, textAlign: "center" }}>MULTA</div>
           {Array.from({ length: 7 }).map((_, i) => (
             <div key={i} style={{ height: 8, background: "#c9c0ab", margin: "18px 0", width: `${60 + rnd(seed, i) * 40}%` }} />
           ))}
@@ -271,7 +271,7 @@ export const ShotMoney: React.FC<P & { amount: string; o?: Over }> = ({ dur, cam
         ))}
       </Cam>
       <div style={{ position: "absolute", left: 0, right: 0, top: 110, textAlign: "center" }}>
-        <span style={{ background: "#e7a93b", color: C.ink, fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 34, padding: "6px 22px", borderRadius: 8, border: `3px solid ${C.ink}` }}>{amount.toUpperCase()}</span>
+        <span style={{ background: "#e7a93b", color: C.ink, fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 26, padding: "6px 22px", borderRadius: 8, border: `3px solid ${C.ink}` }}>{amount.toUpperCase()}</span>
       </div>
       <Ov o={o} dur={dur} />
     </AbsoluteFill>

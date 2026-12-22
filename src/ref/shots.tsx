@@ -31,7 +31,7 @@ const Overlays: React.FC<{ o: Over; dur: number }> = ({ o, dur }) => {
   const c = Math.round(dur * 0.62);
   return (
     <>
-      {o.text && <BigText text={o.text} sub={o.sub} at={a} top={Math.max(o.textTop ?? 140, 130)} size={o.textSize ?? 46} />}
+      {o.text && <BigText text={o.text} sub={o.sub} at={a} top={Math.max(o.textTop ?? 140, 130)} size={o.textSize ?? 40} />}
       {o.pill && <Pill text={o.pill} color={o.pillColor ?? "blue"} at={o.text ? b : a} y={o.pillY ?? (o.text ? 300 : 150)} />}
       {o.pill2 && <Pill text={o.pill2} color={o.pill2Color ?? "red"} at={c} y={(o.pillY ?? (o.text ? 300 : 150)) + 70} />}
       {o.name && <NameCard name={o.name} role={o.role ?? ""} at={b} />}
@@ -309,8 +309,8 @@ export const ShotDepth: React.FC<P & { meters: number; wreck: WreckKind; label?:
           textAlign: "right",
         }}
       >
-        <div style={{ color: "#fff", fontWeight: 800, fontSize: 72, lineHeight: 1, textShadow: "0 5px 0 rgba(0,0,0,0.35)" }}>{val.toLocaleString("es-ES")} m</div>
-        {label && <div style={{ color: "#bfe3ee", fontWeight: 700, fontSize: 24, letterSpacing: 2, marginTop: 8 }}>{label.toUpperCase()}</div>}
+        <div style={{ color: "#fff", fontWeight: 800, fontSize: 46, lineHeight: 1, textShadow: "0 5px 0 rgba(0,0,0,0.35)" }}>{val.toLocaleString("es-ES")} m</div>
+        {label && <div style={{ color: "#bfe3ee", fontWeight: 700, fontSize: 20, letterSpacing: 2, marginTop: 8 }}>{label.toUpperCase()}</div>}
       </div>
       <Overlays o={o} dur={dur} />
     </AbsoluteFill>
@@ -354,8 +354,8 @@ export const ShotDots: React.FC<P & { count: string; caption: string; filled: nu
         </Ocean>
       </Cam>
       <div style={{ position: "absolute", left: 0, right: 0, top: 70, textAlign: "center", fontFamily: FONT_FAMILY }}>
-        <div style={{ color: "#fff", fontWeight: 800, fontSize: 70, lineHeight: 1, textShadow: "0 6px 0 rgba(0,0,0,0.35)", transform: `scale(${0.7 + 0.3 * p})`, opacity: p }}>{count}</div>
-        <div style={{ color: "#f1d6cf", fontWeight: 800, fontSize: 28, letterSpacing: 2, marginTop: 6, opacity: p }}>{caption.toUpperCase()}</div>
+        <div style={{ color: "#fff", fontWeight: 800, fontSize: 48, lineHeight: 1, textShadow: "0 6px 0 rgba(0,0,0,0.35)", transform: `scale(${0.7 + 0.3 * p})`, opacity: p }}>{count}</div>
+        <div style={{ color: "#f1d6cf", fontWeight: 800, fontSize: 22, letterSpacing: 2, marginTop: 6, opacity: p }}>{caption.toUpperCase()}</div>
         {sub && <div style={{ color: "#bcd0dc", fontWeight: 700, fontSize: 20, letterSpacing: 1.5, marginTop: 6, opacity: p }}>{sub.toUpperCase()}</div>}
       </div>
     </AbsoluteFill>
@@ -404,7 +404,7 @@ export const ShotDoc: React.FC<P & { title: string; lines?: string[]; stamp: str
             padding: "36px 40px",
           }}
         >
-          <div style={{ fontWeight: 800, fontSize: 38, color: C.ink, letterSpacing: 2, textAlign: "center" }}>{title.toUpperCase()}</div>
+          <div style={{ fontWeight: 800, fontSize: 30, color: C.ink, letterSpacing: 2, textAlign: "center" }}>{title.toUpperCase()}</div>
           <div style={{ height: 3, background: C.ink, margin: "14px 0 22px" }} />
           {lines.map((l, i) => (
             <div key={i} style={{ fontWeight: 700, fontSize: 21, color: "#3a3226", marginBottom: 12, opacity: interpolate(frame, [10 + i * 8, 18 + i * 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
@@ -587,7 +587,7 @@ export const ShotPhoto: React.FC<P & { src: string; caption: string; mood?: Mood
         <div style={{ position: "absolute", right: -18, top: -10, width: 90, height: 30, background: "rgba(230,214,170,0.85)", transform: "rotate(30deg)" }} />
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 590, textAlign: "center", fontFamily: FONT_FAMILY, opacity: capP, transform: `translateY(${(1 - capP) * 20}px)` }}>
-        <span style={{ background: "rgba(20,27,41,0.92)", color: "#fff", fontWeight: 800, fontSize: 34, padding: "8px 26px", borderRadius: 10, letterSpacing: 1 }}>{caption.toUpperCase()}</span>
+        <span style={{ background: "rgba(20,27,41,0.92)", color: "#fff", fontWeight: 800, fontSize: 26, padding: "8px 26px", borderRadius: 10, letterSpacing: 1 }}>{caption.toUpperCase()}</span>
       </div>
       <Overlays o={o} dur={dur} />
     </AbsoluteFill>
@@ -654,7 +654,7 @@ export const ShotTimeline: React.FC<P & { marks: { year: string; label: string }
           <div key={i} style={{ position: "absolute", left: x, top: 420, fontFamily: FONT_FAMILY, transform: "translate(-50%, -50%)" }}>
             <div style={{ width: 34, height: 34, borderRadius: 20, background: on ? C.red : "#4a5d74", border: "5px solid #fff", margin: "0 auto", transform: `scale(${on ? 1.1 : 0.8})` }} />
             <div style={{ position: "absolute", left: "50%", top: i % 2 === 0 ? -110 : 40, transform: "translateX(-50%)", textAlign: "center", opacity: p, whiteSpace: "nowrap" }}>
-              <div style={{ color: "#fff", fontWeight: 800, fontSize: 40 }}>{m.year}</div>
+              <div style={{ color: "#fff", fontWeight: 800, fontSize: 30 }}>{m.year}</div>
               <div style={{ color: "#bcd0dc", fontWeight: 700, fontSize: 18, letterSpacing: 1.5 }}>{m.label.toUpperCase()}</div>
             </div>
           </div>
@@ -711,7 +711,7 @@ export const ShotHullUp: React.FC<P & { mood?: Mood; boat?: boolean; o?: Over; s
             <circle cx={65} cy={65} r={56} fill="#fff" stroke={C.red} strokeWidth={14} />
             <line x1={26} y1={104} x2={104} y2={26} stroke={C.red} strokeWidth={14} />
           </svg>
-          <div style={{ color: "#fff", fontWeight: 800, fontSize: 30, letterSpacing: 2, textShadow: "0 3px 0 rgba(0,0,0,0.4)" }}>{sign}</div>
+          <div style={{ color: "#fff", fontWeight: 800, fontSize: 24, letterSpacing: 2, textShadow: "0 3px 0 rgba(0,0,0,0.4)" }}>{sign}</div>
         </div>
       )}
       <Overlays o={o} dur={dur} />
@@ -754,7 +754,7 @@ export const ShotBase: React.FC<P & { o?: Over }> = ({ dur, cam, seed, o = {} })
         </Ocean>
       </Cam>
       <div style={{ position: "absolute", left: 860, top: 210, transform: `scale(${gateP})`, transformOrigin: "50% 100%", background: "#f4ecd8", border: `5px solid ${C.ink}`, padding: "12px 22px", fontFamily: FONT_FAMILY, textAlign: "center", boxShadow: "8px 8px 0 rgba(0,0,0,0.25)" }}>
-        <div style={{ color: C.red, fontWeight: 800, fontSize: 30 }}>ZONA MILITAR</div>
+        <div style={{ color: C.red, fontWeight: 800, fontSize: 24 }}>ZONA MILITAR</div>
         <div style={{ color: C.ink, fontWeight: 700, fontSize: 18 }}>SOLO PERSONAL AUTORIZADO</div>
       </div>
       <Overlays o={o} dur={dur} />
@@ -975,7 +975,7 @@ export const ShotLevels: React.FC<P & { highlight?: number; upTo?: number; o?: O
                 <path d={open ? "M8 10V7a4 4 0 0 1 8-.5" : "M8 10V7a4 4 0 0 1 8 0v3"} stroke={hl ? C.ink : lv.color} strokeWidth={2.4} fill="none" />
                 <rect x={5} y={10} width={14} height={11} rx={2.5} fill={hl ? C.ink : lv.color} />
               </svg>
-              <div style={{ color: hl ? C.ink : "#fff", fontWeight: 800, fontSize: 30, marginTop: 8 }}>NIVEL {lv.n}</div>
+              <div style={{ color: hl ? C.ink : "#fff", fontWeight: 800, fontSize: 24, marginTop: 8 }}>NIVEL {lv.n}</div>
               <div style={{ color: hl ? C.ink : lv.color, fontWeight: 800, fontSize: 17, letterSpacing: 1, marginTop: 6, padding: "0 8px" }}>{lv.tag}</div>
             </div>
           );
@@ -1027,7 +1027,7 @@ export const ShotComments: React.FC<P & { o?: Over; items: string[] }> = ({ dur,
           }}
         >
           <div style={{ width: 40, height: 40, borderRadius: 20, background: ["#2f6dd9", "#d9392f", "#e7a93b", "#2f8a4a"][i % 4] }} />
-          <div style={{ color: C.ink, fontWeight: 800, fontSize: 26 }}>{it}</div>
+          <div style={{ color: C.ink, fontWeight: 800, fontSize: 21 }}>{it}</div>
         </div>
       );
     })}
@@ -1047,7 +1047,7 @@ export const ShotSubscribe: React.FC<P & { o?: Over; mood?: Mood; ship?: ShipSpe
         </Ocean>
       </Cam>
       <div style={{ position: "absolute", left: 640, top: 250, transform: `translate(-50%,-50%) scale(${p})`, display: "flex", alignItems: "center", gap: 26 }}>
-        <div style={{ background: "#e02b20", color: "#fff", fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 48, padding: "16px 44px", borderRadius: 14, boxShadow: "0 8px 0 rgba(0,0,0,0.3)" }}>SUSCRÍBETE</div>
+        <div style={{ background: "#e02b20", color: "#fff", fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 38, padding: "16px 44px", borderRadius: 14, boxShadow: "0 8px 0 rgba(0,0,0,0.3)" }}>SUSCRÍBETE</div>
         <svg width={90} height={90} viewBox="0 0 24 24" style={{ transform: `scale(${bell}) rotate(${Math.sin(frame / 2.5) * 18 * bell}deg)` }}>
           <path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z" fill="#fff" stroke={C.ink} strokeWidth={1.2} />
           <circle cx={12} cy={19.5} r={2} fill="#fff" stroke={C.ink} strokeWidth={1} />
@@ -1095,8 +1095,8 @@ export const ShotNumber: React.FC<P & { value: string; label: string; mood?: Moo
       <Cam kind={cam} dur={dur}>{scene}</Cam>
       <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 35%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.35) 70%)" }} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 120, textAlign: "center", fontFamily: FONT_FAMILY }}>
-        <div style={{ color: "#fff", fontWeight: 800, fontSize: 96, lineHeight: 1, transform: `scale(${0.6 + 0.4 * p})`, opacity: p, textShadow: "0 8px 0 rgba(0,0,0,0.4)" }}>{value}</div>
-        <div style={{ display: "inline-block", marginTop: 18, background: C.red, border: `3px solid ${C.redEdge}`, color: "#fff", fontWeight: 800, fontSize: 24, padding: "6px 24px", borderRadius: 999, transform: `scale(${l})` }}>{label.toUpperCase()}</div>
+        <div style={{ color: "#fff", fontWeight: 800, fontSize: 54, lineHeight: 1, transform: `scale(${0.6 + 0.4 * p})`, opacity: p, textShadow: "0 8px 0 rgba(0,0,0,0.4)" }}>{value}</div>
+        <div style={{ display: "inline-block", marginTop: 18, background: C.red, border: `3px solid ${C.redEdge}`, color: "#fff", fontWeight: 800, fontSize: 20, padding: "6px 24px", borderRadius: 999, transform: `scale(${l})` }}>{label.toUpperCase()}</div>
       </div>
       <Overlays o={o} dur={dur} />
     </AbsoluteFill>

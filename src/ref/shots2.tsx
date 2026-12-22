@@ -16,7 +16,7 @@ const Ov: React.FC<{ o: Over; dur: number }> = ({ o, dur }) => {
   const c = Math.round(dur * 0.62);
   return (
     <>
-      {o.text && <BigText text={o.text} sub={o.sub} at={a} top={Math.max(o.textTop ?? 140, 130)} size={o.textSize ?? 46} />}
+      {o.text && <BigText text={o.text} sub={o.sub} at={a} top={Math.max(o.textTop ?? 140, 130)} size={o.textSize ?? 40} />}
       {o.pill && <Pill text={o.pill} color={o.pillColor ?? "blue"} at={o.text ? b : a} y={o.pillY ?? (o.text ? 300 : 150)} />}
       {o.pill2 && <Pill text={o.pill2} color={o.pill2Color ?? "red"} at={c} y={(o.pillY ?? (o.text ? 300 : 150)) + 70} />}
       {o.name && <NameCard name={o.name} role={o.role ?? ""} at={b} />}
@@ -139,7 +139,7 @@ export const ShotAscent: React.FC<P & { o?: Over }> = ({ dur, cam, seed, o = {} 
           <SwimDiver x={690} y={y} tilt={-80} seed={seed} scale={0.5} />
         </Underwater>
       </Cam>
-      <div style={{ position: "absolute", right: 70, top: 300, fontFamily: FONT_FAMILY, color: "#fff", fontWeight: 800, fontSize: 30, textAlign: "right" }}>
+      <div style={{ position: "absolute", right: 70, top: 300, fontFamily: FONT_FAMILY, color: "#fff", fontWeight: 800, fontSize: 24, textAlign: "right" }}>
         PARADA DE
         <br />
         DESCOMPRESIÓN
@@ -205,7 +205,7 @@ export const ShotYou: React.FC<P & { o?: Over; current?: number }> = ({ dur, cam
           })}
         </div>
       </Cam>
-      <div style={{ position: "absolute", left: 290, top: 250, transform: `scale(${youP})`, background: "#e7a93b", color: C.ink, fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 26, padding: "4px 18px", borderRadius: 10, border: `3px solid ${C.ink}` }}>TÚ</div>
+      <div style={{ position: "absolute", left: 290, top: 250, transform: `scale(${youP})`, background: "#e7a93b", color: C.ink, fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 21, padding: "4px 18px", borderRadius: 10, border: `3px solid ${C.ink}` }}>TÚ</div>
       <Ov o={o} dur={dur} />
     </AbsoluteFill>
   );
@@ -241,7 +241,7 @@ export const ShotCemetery: React.FC<P & { o?: Over; flag?: string[]; label?: str
       </Cam>
       {label && (
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 50, textAlign: "center" }}>
-          <span style={{ background: "rgba(20,27,41,0.92)", color: "#fff", fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 24, padding: "8px 24px", borderRadius: 8, letterSpacing: 1 }}>{label.toUpperCase()}</span>
+          <span style={{ background: "rgba(20,27,41,0.92)", color: "#fff", fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 20, padding: "8px 24px", borderRadius: 8, letterSpacing: 1 }}>{label.toUpperCase()}</span>
         </div>
       )}
       <Ov o={o} dur={dur} />
@@ -279,7 +279,7 @@ export const ShotNewspaper: React.FC<P & { head: string; kicker?: string; date?:
           <span>{kicker}</span>
           <span>{date}</span>
         </div>
-        <div style={{ fontWeight: 800, fontSize: 52, lineHeight: 1.0, color: C.ink, marginTop: 14, textAlign: "center" }}>{head.toUpperCase()}</div>
+        <div style={{ fontWeight: 800, fontSize: 40, lineHeight: 1.0, color: C.ink, marginTop: 14, textAlign: "center" }}>{head.toUpperCase()}</div>
         <div style={{ display: "flex", gap: 16, marginTop: 18 }}>
           <div style={{ width: 200, height: 150, background: "#9a9384", border: `2px solid ${C.ink}` }} />
           <div style={{ flex: 1 }}>
@@ -322,7 +322,7 @@ export const ShotRadar: React.FC<P & { blips?: number; lost?: boolean; o?: Over;
       </Cam>
       {label && (
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 34, textAlign: "center" }}>
-          <span style={{ background: "rgba(20,27,41,0.92)", color: "#fff", fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 24, padding: "8px 24px", borderRadius: 8 }}>{label.toUpperCase()}</span>
+          <span style={{ background: "rgba(20,27,41,0.92)", color: "#fff", fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 20, padding: "8px 24px", borderRadius: 8 }}>{label.toUpperCase()}</span>
         </div>
       )}
       <Ov o={o} dur={dur} />
@@ -358,7 +358,7 @@ export const ShotCourt: React.FC<P & { o?: Over; label?: string }> = ({ dur, cam
       </Cam>
       {label && (
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 40, textAlign: "center" }}>
-          <span style={{ background: "rgba(20,27,41,0.92)", color: "#fff", fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 24, padding: "8px 24px", borderRadius: 8 }}>{label.toUpperCase()}</span>
+          <span style={{ background: "rgba(20,27,41,0.92)", color: "#fff", fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 20, padding: "8px 24px", borderRadius: 8 }}>{label.toUpperCase()}</span>
         </div>
       )}
       <Ov o={o} dur={dur} />
@@ -542,7 +542,7 @@ export const ShotGov: React.FC<P & { label: string; flag?: string[]; o?: Over; d
         <Flag colors={flag} x={1040} y={180} />
       </Cam>
       <div style={{ position: "absolute", left: 0, right: 0, bottom: 50, textAlign: "center", transform: `translateY(${(1 - lP) * 30}px)`, opacity: lP }}>
-        <span style={{ background: "rgba(20,27,41,0.94)", color: "#fff", fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 26, padding: "8px 26px", borderRadius: 8 }}>{label.toUpperCase()}</span>
+        <span style={{ background: "rgba(20,27,41,0.94)", color: "#fff", fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 21, padding: "8px 26px", borderRadius: 8 }}>{label.toUpperCase()}</span>
       </div>
       <Ov o={o} dur={dur} />
     </AbsoluteFill>

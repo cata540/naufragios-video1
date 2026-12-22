@@ -146,7 +146,7 @@ export const RefMap: React.FC<{
             color: "#fff",
             fontFamily: FONT_FAMILY,
             fontWeight: 800,
-            fontSize: 26,
+            fontSize: 21,
             padding: "8px 24px",
           }}
         >
@@ -177,7 +177,7 @@ export const RefMap: React.FC<{
             <Lock key={i} open={i < 0} color={i < Math.ceil(index / 2.2) ? levelColor : "#4a5566"} size={16} />
           ))}
         </div>
-        <div style={{ color: "#fff", fontWeight: 800, fontSize: 34, marginTop: 6, letterSpacing: 0.5, whiteSpace: "nowrap" }}>{label.toUpperCase()}</div>
+        <div style={{ color: "#fff", fontWeight: 800, fontSize: 26, marginTop: 6, letterSpacing: 0.5, whiteSpace: "nowrap" }}>{label.toUpperCase()}</div>
       </div>
     </div>
   );

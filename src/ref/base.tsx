@@ -90,7 +90,7 @@ export const BigText: React.FC<{ text: string; at?: number; top?: number; size?:
   text,
   at = 6,
   top = 150,
-  size = 46,
+  size = 40,
   sub,
   color = "#fff",
 }) => {
@@ -107,7 +107,7 @@ export const BigText: React.FC<{ text: string; at?: number; top?: number; size?:
           fontSize: size,
           lineHeight: 1.05,
           letterSpacing: 0.5,
-          textShadow: "0 4px 0 rgba(0,0,0,0.35), 0 0 24px rgba(0,0,0,0.35)",
+          textShadow: "2px 0px 0 #10151d, -2px 0px 0 #10151d, 0px 2px 0 #10151d, 0px -2px 0 #10151d, 2px 2px 0 #10151d, -2px 2px 0 #10151d, 2px -2px 0 #10151d, -2px -2px 0 #10151d, 0 5px 0 #10151d, 0 0 16px rgba(0,0,0,0.4)",
           transform: `translateY(${(1 - p) * 30}px) scale(${0.85 + 0.15 * p})`,
           opacity: Math.min(1, p * 1.4),
           maxWidth: 1000,
@@ -145,7 +145,7 @@ export const Pill: React.FC<{
   y?: number;
   size?: number;
   rotate?: number;
-}> = ({ text, color = "blue", at = 10, x = "center", y = 120, size = 22, rotate = 0 }) => {
+}> = ({ text, color = "blue", at = 10, x = "center", y = 120, size = 19, rotate = 0 }) => {
   const p = usePop(at, 11);
   const bg = color === "blue" ? C.blue : color === "red" ? C.red : color === "gold" ? "#e7a93b" : C.panel;
   const edge = color === "blue" ? C.blueEdge : color === "red" ? C.redEdge : color === "gold" ? "#a06a14" : C.panelEdge;
