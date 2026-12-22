@@ -333,8 +333,8 @@ export const ShotDots: React.FC<P & { count: string; caption: string; filled: nu
   const cols = 30;
   const rows = 8;
   const n = cols * rows;
-  const shown = interpolate(frame, [6, dur * 0.7], [0, n], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const p = usePop(Math.round(dur * 0.45), 12);
+  const shown = interpolate(frame, [0, dur * 0.7], [n * 0.15, n], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const p = usePop(3, 12);
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <Cam kind={cam} dur={dur} strength={0.6}>
@@ -399,7 +399,7 @@ export const ShotDoc: React.FC<P & { title: string; lines?: string[]; stamp: str
             border: `3px solid ${C.ink}`,
             borderRadius: 6,
             boxShadow: "12px 14px 0 rgba(0,0,0,0.28)",
-            transform: `translateY(${(1 - inP) * 500}px) rotate(${-3 + (seed % 5)}deg)`,
+            transform: `translateY(${(1 - inP) * 220}px) rotate(${-3 + (seed % 5)}deg)`,
             fontFamily: FONT_FAMILY,
             padding: "36px 40px",
           }}
@@ -951,7 +951,7 @@ export const ShotLevels: React.FC<P & { highlight?: number; upTo?: number; o?: O
       </Cam>
       <div style={{ position: "absolute", left: 0, right: 0, top: 210, display: "flex", justifyContent: "center", gap: 22 }}>
         {LEVELS.map((lv, i) => {
-          const p = usePop(4 + i * 6, 12);
+          const p = usePop(1 + i * 4, 12);
           const hl = highlight === lv.n;
           const open = lv.n <= upTo;
           return (
